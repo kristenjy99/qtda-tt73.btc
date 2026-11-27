@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lập mẫu biểu quyết toán TT 73/2026/TT-BTC</title>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5d6678;--line:#d8dce4;--bg:#f6f7f9;--acc:#1f5fbf;--ok:#1d7a46;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:16px;margin:0 12px 0 0}
+header .sp{flex:1}
+button,.filebtn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button:hover,.filebtn:hover{border-color:var(--acc)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.filebtn input{display:none}
+#topmsg{width:100%;font-size:13px;min-height:0}
+#topmsg.bad{color:var(--bad)} #topmsg.ok{color:var(--ok)}
+.wrap{display:flex;gap:0;min-height:calc(100vh - 56px)}
+nav{width:210px;flex:none;background:#fff;border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+nav button{text-align:left;border:none;border-radius:6px;padding:8px 10px}
+nav button.on{background:#e8eefa;color:var(--acc);font-weight:600}
+nav button.dim{color:#9aa1ae}
+main{flex:1;padding:16px 22px 60px;min-width:0}
+h2{font-size:18px;margin:4px 0 8px}
+h3{font-size:15px;margin:22px 0 8px}
+.note{background:#fff;border-left:3px solid var(--acc);padding:8px 12px;margin:8px 0 14px;color:var(--mute);font-size:13px;max-width:980px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 14px;max-width:1100px;margin-bottom:8px}
+.fld{display:flex;flex-direction:column;gap:3px}
+.fld.wide{grid-column:1/-1}
+.fld span.lab{font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fld small{font-size:11.5px;color:#8a91a0}
+.fld.chk{flex-direction:row;align-items:center;gap:8px}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:5px;padding:6px 8px;background:#fff;width:100%;min-width:0}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9d8f5;border-color:var(--acc)}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:6px}
+table.ed{border-collapse:collapse;width:100%}
+table.ed th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.ed td{padding:3px;border-bottom:1px solid #eef0f3;vertical-align:middle}
+table.ed td input,table.ed td select{padding:5px 6px}
+td.idx{color:#8a91a0;text-align:center;width:28px}
+td.calc{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);padding-right:8px;white-space:nowrap}
+tr.tot td{font-weight:600;background:#f8f9fb}
+td.lbl{font-size:12.5px;min-width:260px}
+table.m11 td input{min-width:72px}
+button.del{border:none;color:#a0a6b2;font-size:18px;padding:0 8px}
+button.del:hover{color:var(--bad)}
+button.add{margin:6px 0 0 4px;font-size:13px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;max-width:1100px}
+.sheets label{display:flex;gap:8px;align-items:center}
+.sheets label.req{font-weight:600}
+.sheets input{width:auto}
+.actions{margin:16px 0;display:flex;gap:12px;align-items:center}
+#msg.ok{color:var(--ok)} #msg.bad{color:var(--bad)}
+#checks{display:flex;flex-direction:column;gap:4px;max-width:1000px}
+.ck{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.ck.ok b{color:var(--ok)} .ck.bad b{color:var(--bad)} .ck.bad{border-color:#f0c4c0;background:#fff8f7}
+.ck small{color:var(--mute);width:100%;padding-left:18px}
+@media (max-width:760px){.wrap{flex-direction:column}nav{width:auto;flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--line)}main{padding:12px}}
+.chips{display:inline-flex;flex-wrap:wrap;gap:3px}
+.chip{font-size:10.5px;background:#eef3fc;color:var(--acc);border:1px solid #d3e0f6;border-radius:9px;padding:0 6px;line-height:16px;white-space:nowrap}
+.phead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:2px}
+.uses{font-size:12.5px;color:var(--mute);display:flex;gap:4px;align-items:center}
+details.help{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0 14px;max-width:1100px;font-size:13px}
+details.help summary{cursor:pointer;color:var(--acc);font-weight:600}
+details.help dl{display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:4px 14px;margin:8px 0 4px}
+details.help dt{font-weight:600} details.help dd{margin:0;color:var(--mute)}
+table.pick td.c{text-align:center} table.pick input{width:auto} table.pick tr.req td{font-weight:600}
+button.mini{padding:2px 10px;font-size:12px}
+.actions{flex-wrap:wrap} .actions select{width:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lập mẫu biểu quyết toán – TT 73/2026/TT-BTC</h1>
+  <span class="sp"></span>
+  <button id="btnNew">Dữ liệu mới</button>
+  <button id="btnSample">Nạp dữ liệu mẫu</button>
+  <label class="filebtn" title="Nạp lại file .json hoặc file Excel đã xuất từ công cụ này để sửa tiếp">Mở file (.json / .xlsx)<input type="file" id="fileOpen" accept=".json,.xlsx,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+  <button id="btnSave">Lưu file dữ liệu (.json)</button>
+  <button id="btnXlsx" class="primary">Xuất Excel</button>
+  <button id="btnWord" class="primary">Xuất Word</button>
+  <div id="topmsg"></div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+/* Lõi tạo workbook Excel cho 12 mẫu biểu quyết toán TT 73/2026/TT-BTC.
+   Hàm buildWorkbook(state, ExcelJS, sheetsWanted) -> ExcelJS.Workbook */
+
+var KM = [
+  { k: 'BT', ten: 'Bồi thường, hỗ trợ, tái định cư', la: 'I', detail: true },
+  { k: 'XD', ten: 'Xây dựng', la: 'II', detail: true },
+  { k: 'TB', ten: 'Thiết bị', la: 'III', detail: true },
+  { k: 'QLDA', ten: 'Quản lý dự án', la: 'IV', detail: false },
+  { k: 'TV', ten: 'Tư vấn', la: 'V', detail: true },
+  { k: 'KHAC', ten: 'Chi phí khác', la: 'VI', detail: true },
+  { k: 'DP', ten: 'Dự phòng', la: 'VII', detail: false }
+];
+var NHOM_VON = [
+  { k: 'DTC_TW', ten: 'Vốn đầu tư công – ngân sách trung ương' },
+  { k: 'DTC_DP', ten: 'Vốn đầu tư công – ngân sách địa phương' },
+  { k: 'DTC_THUKHAC', ten: 'Vốn đầu tư công – nguồn thu hợp pháp khác' },
+  { k: 'CTX_TW', ten: 'Vốn chi thường xuyên – ngân sách trung ương' },
+  { k: 'CTX_DP', ten: 'Vốn chi thường xuyên – ngân sách địa phương' },
+  { k: 'NSKHAC', ten: 'Vốn NSNN khác không thuộc phạm vi pháp luật đầu tư công' },
+  { k: 'KHAC', ten: 'Vốn khác' }
+];
+var NHOM_03 = [
+  { k: 'DTC', ten: '- Vốn đầu tư công', from: ['DTC_TW', 'DTC_DP', 'DTC_THUKHAC'] },
+  { k: 'CTX', ten: '- Vốn chi thường xuyên', from: ['CTX_TW', 'CTX_DP'] },
+  { k: 'NSKHAC', ten: '- Vốn ngân sách nhà nước khác không thuộc phạm vi điều chỉnh của pháp luật đầu tư công', from: ['NSKHAC'] },
+  { k: 'KHAC', ten: '- Vốn khác (nếu có)', from: ['KHAC'] }
+];
+var M11_ROWS = [
+  { id: 'A', stt: 'A', ten: 'Tổng số dự án hoàn thành và dự án dừng thực hiện (I+II+III)', sum: ['I', 'II', 'III'], b: true },
+  { id: 'I', stt: 'I', ten: 'Dự án hoàn thành và dự án dừng thực hiện đã được phê duyệt quyết toán (1+2)', sum: ['I1', 'I2'], b: true },
+  { id: 'I1', stt: '1', ten: 'Dự án hoàn thành và dự án dừng thực hiện các năm trước', input: true },
+  { id: 'I2', stt: '2', ten: 'Dự án hoàn thành và dự án dừng thực hiện trong năm báo cáo', input: true },
+  { id: 'II', stt: 'II', ten: 'Dự án hoàn thành và dự án dừng thực hiện đã nộp hồ sơ quyết toán, chưa được phê duyệt quyết toán (1+2)', sum: ['II1', 'II2'], b: true },
+  { id: 'IIa', stt: '', ten: 'Dự án hoàn thành và dự án dừng thực hiện đã trình người có thẩm quyền phê duyệt quyết toán', sum: ['II1a', 'II2a'] },
+  { id: 'IIb', stt: '', ten: 'Thẩm tra', sum: ['II1b', 'II2b'] },
+  { id: 'II1', stt: '1', ten: 'Dự án hoàn thành và dự án dừng thực hiện các năm trước', sum: ['II1a', 'II1b'] },
+  { id: 'II1a', stt: '', ten: 'Dự án hoàn thành và dự án dừng thực hiện đã trình người có thẩm quyền phê duyệt quyết toán', input: true },
+  { id: 'II1b', stt: '', ten: 'Thẩm tra', input: true },
+  { id: 'II2', stt: '2', ten: 'Dự án hoàn thành và dự án dừng thực hiện trong năm báo cáo', sum: ['II2a', 'II2b'] },
+  { id: 'II2a', stt: '', ten: 'Dự án hoàn thành và dự án dừng thực hiện đã trình người có thẩm quyền phê duyệt quyết toán', input: true },
+  { id: 'II2b', stt: '', ten: 'Thẩm tra', input: true },
+  { id: 'III', stt: 'III', ten: 'Dự án hoàn thành và dự án dừng thực hiện chưa nộp hồ sơ quyết toán (1+2)', sum: ['III1', 'III2'], b: true },
+  { id: 'III1', stt: '1', ten: 'Dự án hoàn thành và dự án dừng thực hiện các năm trước', input: true },
+  { id: 'III2', stt: '2', ten: 'Dự án hoàn thành và dự án dừng thực hiện trong năm báo cáo', input: true },
+  { id: 'B', stt: 'B', ten: 'Dự án hoàn thành và dự án dừng thực hiện ở địa phương theo phân cấp quản lý (1+2)', sum: ['B1', 'B2'], b: true },
+  { id: 'B1', stt: '1', ten: 'Dự án do cấp tỉnh quản lý', sum: ['B1a', 'B1b', 'B1c'] },
+  { id: 'B1a', stt: 'a', ten: 'Phê duyệt (gồm cả dự án đã trình, nhưng chưa được phê duyệt)', input: true },
+  { id: 'B1b', stt: 'b', ten: 'Thẩm tra', input: true },
+  { id: 'B1c', stt: 'c', ten: 'Chưa nộp hồ sơ quyết toán', input: true },
+  { id: 'B2', stt: '2', ten: 'Dự án do cấp xã quản lý', sum: ['B2a', 'B2b', 'B2c'] },
+  { id: 'B2a', stt: 'a', ten: 'Phê duyệt (gồm cả dự án đã trình, nhưng chưa được phê duyệt)', input: true },
+  { id: 'B2b', stt: 'b', ten: 'Thẩm tra', input: true },
+  { id: 'B2c', stt: 'c', ten: 'Chưa nộp hồ sơ quyết toán', input: true }
+];
+var M12_ITEMS = [
+  'Văn bản đề nghị phê duyệt quyết toán vốn đầu tư dự án của chủ đầu tư',
+  'Báo cáo quyết toán vốn đầu tư dự án (gồm các mẫu biểu báo cáo theo quy định)',
+  'Các văn bản pháp lý có liên quan theo Mẫu số 02/QTDA',
+  'Tập các hợp đồng; Biên bản thanh lý hợp đồng (nếu có)',
+  'Biên bản nghiệm thu hoàn thành bộ phận công trình, giai đoạn thi công, nghiệm thu lắp đặt thiết bị; Biên bản nghiệm thu đưa vào sử dụng (nếu có)',
+  'Quyết toán A-B',
+  'Báo cáo kết quả kiểm toán độc lập (nếu có); Ý kiến của chủ đầu tư về báo cáo kiểm toán độc lập',
+  'Kết luận thanh tra, biên bản kiểm tra, điều tra, Báo cáo kiểm toán của Kiểm toán nhà nước; Báo cáo tình hình chấp hành kết luận (trường hợp không có đề nghị ghi rõ)'
+];
+
+function n(v) { var x = Number(v); return isFinite(x) ? x : 0; }
+function sumBy(arr, f) { var s = 0; (arr || []).forEach(function (x) { s += n(f(x)); }); return s; }
+function txt(v, d) { v = (v == null ? '' : String(v)).trim(); return v || (d == null ? '...' : d); }
+function fmtDate(iso) {
+  if (!iso) return '.../.../...';
+  var p = String(iso).split('-'); if (p.length !== 3) return iso;
+  return p[2] + '/' + p[1] + '/' + p[0];
+}
+function ngayThang(diaDanh, iso) {
+  var dd = txt(diaDanh, '...');
+  if (!iso) return dd + ', ngày ... tháng ... năm ...';
+  var p = String(iso).split('-');
+  return dd + ', ngày ' + p[2] + ' tháng ' + p[1] + ' năm ' + p[0];
+}
+function soNgay(x) {
+  x = x || {};
+  var kh = (x.kyHieu || '').trim(), ng = x.ngay || '';
+  if (!kh && !ng && x.so) {
+    var m = String(x.so).match(/^\s*(?:s\u1ed1\s*:?\s*)?(.*?)[\s,;]*(?:ng\u00e0y\s*)?(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})\s*$/i);
+    if (m) { kh = m[1].replace(/[\s,;]*ng\u00e0y\s*$/i, '').trim(); ng = m[4] + '-' + ('0' + m[3]).slice(-2) + '-' + ('0' + m[2]).slice(-2); }
+    else kh = String(x.so).trim();
+  }
+  return { kh: kh, ngay: ng ? fmtDate(ng) : '' };
+}
+var T_KH = 'Ký hiệu; ngày tháng năm ban hành';
+function colL(c) { var s = ''; while (c > 0) { var m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); } return s; }
+
+/* ---------- Tính toán tổng hợp dùng chung ---------- */
+function calc(st) {
+  var r = {};
+  var cp = st.chiPhi || [];
+  r.km = {};
+  KM.forEach(function (k) {
+    var rows = cp.filter(function (x) { return x.km === k.k; });
+    r.km[k.k] = {
+      tmdt: sumBy(rows, function (x) { return x.tmdt; }),
+      duToan: sumBy(rows, function (x) { return x.duToan; }),
+      deNghi: sumBy(rows, function (x) { return x.deNghi; }),
+      duyet: sumBy(rows, function (x) { return (x.duyet === '' || x.duyet == null) ? x.deNghi : x.duyet; }),
+      rows: rows
+    };
+  });
+  var base = (st.info && st.info.doiTuong === 'cong_trinh') ? 'duToan' : 'tmdt';
+  r.base = base;
+  r.tongGoc = 0; r.tongDeNghi = 0; r.tongDuyet = 0;
+  KM.forEach(function (k) { r.tongGoc += r.km[k.k][base]; r.tongDeNghi += r.km[k.k].deNghi; r.tongDuyet += r.km[k.k].duyet; });
+  var kt = st.khongTS || {};
+  r.thietHai = n(kt.thietHai); r.khongTaoTS = n(kt.khongTaoTS); r.khongTinh = r.thietHai + r.khongTaoTS;
+  r.giaTriTS = r.tongDeNghi - r.khongTinh;
+  r.thietHaiDuyet = (kt.thietHaiDuyet === '' || kt.thietHaiDuyet == null) ? r.thietHai : n(kt.thietHaiDuyet);
+  r.khongTaoTSDuyet = (kt.khongTaoTSDuyet === '' || kt.khongTaoTSDuyet == null) ? r.khongTaoTS : n(kt.khongTaoTSDuyet);
+  r.giaTriTSDuyet = r.tongDuyet - r.thietHaiDuyet - r.khongTaoTSDuyet;
+  var nv = st.nguonVon || [];
+  r.vonGiaiNgan = sumBy(nv, function (x) { return x.giaiNgan; });
+  r.vonGiao = sumBy(nv, function (x) { return x.giao; });
+  var gn = st.giaiNgan || [];
+  r.m03cdt = sumBy(gn, function (x) { return n(x.cdtKL) + n(x.cdtTU); });
+  r.m03kb = sumBy(gn, function (x) { return n(x.kbKL) + n(x.kbTU); });
+  r.m03nhom = {};
+  NHOM_03.forEach(function (g) {
+    r.m03nhom[g.k] = sumBy(gn.filter(function (x) { return x.nhom === g.k; }), function (x) { return n(x.cdtKL) + n(x.cdtTU); });
+  });
+  r.nvNhom03 = {};
+  NHOM_03.forEach(function (g) {
+    r.nvNhom03[g.k] = sumBy(nv.filter(function (x) { return g.from.indexOf(x.nhom) >= 0; }), function (x) { return x.giaiNgan; });
+  });
+  var cn = st.congNo || [];
+  r.cnDeNghi = sumBy(cn, function (x) { return x.deNghi; });
+  r.cnGiaiNgan = sumBy(cn, function (x) { return x.giaiNgan; });
+  r.phaiThu = sumBy(cn, function (x) { return Math.max(0, n(x.giaiNgan) - n(x.deNghi)); });
+  r.phaiTra = sumBy(cn, function (x) { return Math.max(0, n(x.deNghi) - n(x.giaiNgan)); });
+  r.taiSan = sumBy(st.taiSan || [], function (x) { return n(x.sl) * n(x.donGia); });
+  r.vatTu = sumBy(st.vatTu || [], function (x) { return x.conLai; });
+  return r;
+}
+
+function checks(st) {
+  var r = calc(st), out = [];
+  var loai = (st.info && st.info.loai) || 'A';
+  function eq(a, b) { return Math.abs(a - b) < 0.5; }
+  function add(ok, ten, chiTiet) { out.push({ ok: ok, ten: ten, chiTiet: chiTiet }); }
+  var f = function (x) { return Number(x).toLocaleString('vi-VN'); };
+  add(eq(r.m03cdt, r.m03kb), 'Mẫu 03: số giải ngân của chủ đầu tư khớp với Kho bạc',
+    'Chủ đầu tư ' + f(r.m03cdt) + ' – Kho bạc ' + f(r.m03kb));
+  add(eq(r.vonGiaiNgan, r.m03cdt), 'Vốn đã giải ngân ở bảng nguồn vốn (Mẫu ' + (loai === 'A' ? '01' : '08') + ') khớp lũy kế Mẫu 03',
+    'Nguồn vốn ' + f(r.vonGiaiNgan) + ' – Mẫu 03 ' + f(r.m03cdt));
+  NHOM_03.forEach(function (g) {
+    if (!eq(r.nvNhom03[g.k], r.m03nhom[g.k])) add(false, 'Nhóm nguồn "' + g.ten.replace('- ', '') + '" lệch giữa bảng nguồn vốn và Mẫu 03',
+      f(r.nvNhom03[g.k]) + ' – ' + f(r.m03nhom[g.k]));
+  });
+  add(eq(r.cnGiaiNgan, r.m03cdt), 'Mẫu 07: tổng cột "đã giải ngân" khớp lũy kế Mẫu 03',
+    'Mẫu 07 ' + f(r.cnGiaiNgan) + ' – Mẫu 03 ' + f(r.m03cdt));
+  add(eq(r.cnDeNghi, r.tongDeNghi), 'Mẫu 07: tổng cột "giá trị đề nghị quyết toán" khớp tổng chi phí đề nghị quyết toán',
+    'Mẫu 07 ' + f(r.cnDeNghi) + ' – Chi phí ' + f(r.tongDeNghi));
+  add(r.tongDeNghi <= r.tongGoc + 0.5, 'Tổng chi phí đề nghị quyết toán không vượt tổng mức đầu tư/dự toán được duyệt (Điều 4 NĐ 193)',
+    'Đề nghị ' + f(r.tongDeNghi) + ' – Được duyệt ' + f(r.tongGoc));
+  if (loai === 'A') add(eq(r.taiSan, r.giaTriTS), 'Mẫu 05: tổng nguyên giá khớp giá trị tài sản hình thành (Mẫu 01 phần IV)',
+    'Mẫu 05 ' + f(r.taiSan) + ' – Mẫu 01 ' + f(r.giaTriTS));
+  add(r.giaTriTS >= -0.5, 'Giá trị tài sản hình thành không âm', f(r.giaTriTS));
+  return out;
+}
+
+/* ---------- Bộ ghi: tính bảng dùng chung ---------- */
+var FONT = 'Times New Roman';
+var NUMFMT = '#,##0;-#,##0;0';
+var thin = { style: 'thin' };
+var BORDER = { top: thin, left: thin, bottom: thin, right: thin };
+var KEM_THEO = '(kèm theo Thông tư số 73/2026/TT-BTC ngày 25 tháng 6 năm 2026 của Bộ trưởng Bộ Tài chính)';
+function up(s) { return String(s || '').trim().toLocaleUpperCase('vi-VN'); }
+function fmtNum(v) { if (v === '' || v == null) return ''; var x = Number(v); if (!isFinite(x)) return String(v); return x.toLocaleString('vi-VN', { maximumFractionDigits: 3 }); }
+function computeTable(rows, numCols) {
+  var rowOf = {}, val = {}, specOf = {};
+  rows.forEach(function (row, i) { if (row.id) rowOf[row.id] = i; });
+  rows.forEach(function (row) {
+    row.cells.forEach(function (spec, j) { var c = j + 1; if (row.id && numCols.indexOf(c) >= 0) specOf[row.id + ':' + c] = spec; });
+  });
+  function resolve(id, c, depth) {
+    var key = id + ':' + c;
+    if (key in val) return val[key];
+    var spec = specOf[key], res = 0;
+    if (depth > 60 || spec == null || spec === '') res = 0;
+    else if (typeof spec === 'object' && spec.sum) spec.sum.forEach(function (k) { if (k in rowOf) res += resolve(k, c, depth + 1); });
+    else if (typeof spec === 'object' && spec.f) res = n(spec.r);
+    else if (typeof spec !== 'string') res = n(spec);
+    val[key] = res; return res;
+  }
+  Object.keys(specOf).forEach(function (key) { var p = key.lastIndexOf(':'); resolve(key.slice(0, p), Number(key.slice(p + 1)), 0); });
+  /* giá trị hiển thị cho mỗi ô */
+  var disp = rows.map(function (row) {
+    return row.cells.map(function (spec, j) {
+      var c = j + 1, isNum = numCols.indexOf(c) >= 0;
+      if (!isNum) return spec == null ? '' : spec;
+      if (spec === '' || spec == null) return '';
+      if (typeof spec === 'string') return spec;
+      if (typeof spec === 'object' && spec.sum) {
+        if (row.id) return val[row.id + ':' + c];
+        return spec.sum.reduce(function (a, k) { return a + n(val[k + ':' + c]); }, 0);
+      }
+      if (typeof spec === 'object' && spec.f) return n(spec.r);
+      return n(spec);
+    });
+  });
+  return { rowOf: rowOf, val: val, disp: disp };
+}
+function signItems(left, right, ngay) {
+  var it = [];
+  if (ngay) it.push([null, { t: ngay, i: true }]);
+  it.push([left ? { t: left[0], b: true } : null, { t: right[0], b: true }]);
+  it.push([left ? { t: left[1], i: true } : null, { t: right[1], i: true }]);
+  it.push({ gap: 3 });
+  it.push([left ? { t: left[2] || '', b: true } : null, { t: right[2] || '', b: true }]);
+  return it;
+}
+
+/* ---------- Bộ ghi Excel ---------- */
+function XSheet(wb, name, widths, opt) {
+  opt = opt || {};
+  this.ws = wb.addWorksheet(name, {
+    pageSetup: { paperSize: 9, orientation: opt.landscape ? 'landscape' : 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0,
+      margins: { left: 0.6, right: 0.4, top: 0.6, bottom: 0.6, header: 0.3, footer: 0.3 } },
+    properties: { defaultRowHeight: 18 }
+  });
+  this.ws.columns = widths.map(function (w) { return { width: w }; });
+  this.widths = widths;
+  this.N = widths.length;
+  this.totalW = widths.reduce(function (a, b) { return a + b; }, 0);
+  this.r = 1;
+  this.split = opt.split || Math.max(1, Math.round(this.N * 0.4));
+}
+XSheet.prototype.cell = function (r, c) { return this.ws.getCell(r, c); };
+XSheet.prototype.w = function (c1, c2) { var s = 0; for (var c = c1; c <= c2; c++) s += this.widths[c - 1]; return s; };
+XSheet.prototype.lines = function (t, c1, c2, size) {
+  var w = this.w(c1, c2) * 0.92 * 12 / (size || 12);
+  return String(t || '').split('\n').reduce(function (a, l) { return a + Math.max(1, Math.ceil(l.length / w)); }, 0);
+};
+XSheet.prototype.put = function (r, c1, c2, v, st) {
+  st = st || {};
+  if (c2 > c1) this.ws.mergeCells(r, c1, r, c2);
+  var cell = this.cell(r, c1);
+  cell.value = v;
+  cell.font = { name: FONT, size: st.size || 12, bold: !!st.b, italic: !!st.i, underline: !!st.u };
+  cell.alignment = { horizontal: st.h || 'left', vertical: st.v || 'middle', wrapText: st.wrap !== false };
+  return cell;
+};
+XSheet.prototype.fit = function (r, n, size) { this.ws.getRow(r).height = Math.max(18, n * ((size || 12) + 5)); };
+XSheet.prototype.line = function (v, st) {
+  st = st || {};
+  this.put(this.r, 1, this.N, v, st);
+  this.fit(this.r, this.lines(v, 1, this.N, st.size), st.size);
+  this.r++;
+};
+XSheet.prototype.blank = function (k) { this.r += (k || 1); };
+XSheet.prototype.pageBreak = function () { this.ws.getRow(this.r - 1).addPageBreak(); this.r++; };
+XSheet.prototype.header = function (mau, capTren, ten, ph, soLine, dateLine) {
+  var N = this.N, s = this.split, self = this;
+  this.put(this.r, s + 1, N, 'Mẫu số ' + mau, { b: true, h: 'right' }); this.r++;
+  this.put(this.r, s + 1, N, KEM_THEO, { i: true, h: 'right', size: 11 }); this.fit(this.r, this.lines(KEM_THEO, s + 1, N, 11), 11); this.r++;
+  var cap = up(capTren), name = up(ten) || ph;
+  this.put(this.r, 1, s, cap, { b: true, h: 'center' });
+  this.put(this.r, s + 1, N, 'CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM', { b: true, h: 'center' });
+  this.fit(this.r, Math.max(this.lines(cap, 1, s, 16), this.lines('CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM', s + 1, N, 16))); this.r++;
+  this.put(this.r, 1, s, name, { b: true, h: 'center' });
+  this.put(this.r, s + 1, N, 'Độc lập - Tự do - Hạnh phúc', { b: true, u: true, h: 'center' });
+  this.fit(this.r, this.lines(name, 1, s, 16)); this.r++;
+  var k = Math.max(8, Math.min(16, Math.round(name.length * 0.4)));
+  this.put(this.r, 1, s, Array(k + 1).join('─'), { h: 'center', v: 'top', size: 8 }); this.ws.getRow(this.r).height = 11; this.r++;
+  if (soLine || dateLine) {
+    this.put(this.r, 1, s, soLine || '', { h: 'center' });
+    this.put(this.r, s + 1, N, dateLine || '', { i: true, h: 'center' });
+    this.fit(this.r, this.lines(dateLine, s + 1, N)); this.r++;
+  }
+  this.r++;
+};
+XSheet.prototype.title = function (lines) {
+  var self = this;
+  lines.forEach(function (t, i) { var sz = i === 0 ? 14 : 13; self.put(self.r, 1, self.N, t, { b: true, h: 'center', size: sz }); self.fit(self.r, self.lines(t, 1, self.N, sz), sz); self.r++; });
+  this.r++;
+};
+XSheet.prototype.unit = function (t) { this.put(this.r, 1, this.N, t || 'Đơn vị tính: đồng', { i: true, h: 'right', size: 11 }); this.r++; };
+XSheet.prototype.tableHead = function (head, nHead, heights) {
+  var r0 = this.r, self = this;
+  head.forEach(function (h) {
+    var r1 = r0 + h.r, c1 = h.c, r2 = r1 + (h.rs || 1) - 1, c2 = c1 + (h.cs || 1) - 1;
+    if (r2 > r1 || c2 > c1) self.ws.mergeCells(r1, c1, r2, c2);
+    var cell = self.cell(r1, c1);
+    cell.value = h.t;
+    cell.font = { name: FONT, size: h.size || 11, bold: h.b !== false, italic: !!h.i };
+    cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+  });
+  for (var rr = r0; rr < r0 + nHead; rr++) {
+    for (var cc = 1; cc <= this.N; cc++) this.cell(rr, cc).border = BORDER;
+    if (heights && heights[rr - r0]) this.ws.getRow(rr).height = heights[rr - r0];
+  }
+  this.r = r0 + nHead;
+};
+XSheet.prototype.tableBody = function (rows, numCols) {
+  var self = this, start = this.r, ct = computeTable(rows, numCols), rowOf = {};
+  Object.keys(ct.rowOf).forEach(function (k) { rowOf[k] = start + ct.rowOf[k]; });
+  var L = function (c) { return colL(c); };
+  rows.forEach(function (row, i) {
+    var rr = start + i, maxLines = 1;
+    row.cells.forEach(function (spec, j) {
+      var c = j + 1, cell = self.cell(rr, c), isNum = numCols.indexOf(c) >= 0;
+      var v = ct.disp[i][j];
+      if (isNum && spec && typeof spec === 'object' && spec.sum) {
+        var refs = spec.sum.filter(function (id) { return rowOf[id]; });
+        v = refs.length ? { formula: refs.map(function (id) { return L(c) + rowOf[id]; }).join('+'), result: ct.disp[i][j] } : 0;
+      } else if (isNum && spec && typeof spec === 'object' && spec.f) {
+        v = { formula: spec.f(L, rowOf, rr), result: n(spec.r) };
+      } else if (isNum && v === '') v = null;
+      cell.value = v;
+      cell.border = BORDER;
+      cell.font = { name: FONT, size: 11, bold: !!row.b, italic: !!row.i };
+      var al = (row.h && row.h[j]) || (isNum ? 'right' : (j === 0 ? 'center' : 'left'));
+      cell.alignment = { horizontal: al, vertical: 'middle', wrapText: true };
+      if (isNum) cell.numFmt = NUMFMT;
+      if (typeof v === 'string' && !(row.span && j > 1)) {
+        var c2 = row.span && j === 1 ? self.N : c;
+        maxLines = Math.max(maxLines, self.lines(v, c, c2, 11));
+      }
+    });
+    if (row.span) self.ws.mergeCells(rr, 2, rr, self.N);
+    self.ws.getRow(rr).height = Math.max(18, maxLines * 15.5);
+  });
+  this.r = start + rows.length;
+};
+XSheet.prototype.twoCol = function (items) {
+  var self = this, s = this.split, N = this.N;
+  items.forEach(function (it) {
+    if (it.gap) { self.r += it.gap; return; }
+    var ln = 1;
+    if (it[0]) { self.put(self.r, 1, s, it[0].t, { b: it[0].b, i: it[0].i, size: it[0].size, h: it[0].h || 'center', v: 'top' }); ln = Math.max(ln, self.lines(it[0].t, 1, s, it[0].size)); }
+    if (it[1]) { self.put(self.r, s + 1, N, it[1].t, { b: it[1].b, i: it[1].i, size: it[1].size, h: it[1].h || 'center', v: 'top' }); ln = Math.max(ln, self.lines(it[1].t, s + 1, N, it[1].size)); }
+    self.fit(self.r, ln, 11); self.r++;
+  });
+};
+XSheet.prototype.sign = function (left, right, ngay) { this.r++; this.twoCol(signItems(left, right, ngay)); };
+XSheet.prototype.note = function (t) { this.put(this.r, 1, this.N, t, { i: true, size: 11 }); this.fit(this.r, this.lines(t, 1, this.N, 11), 11); this.r++; };
+
+/* ---------- Bộ ghi Word (thư viện docx) ---------- */
+function DSheet(D, name, widths, opt) {
+  opt = opt || {};
+  this.D = D; this.name = name; this.widths = widths; this.N = widths.length;
+  this.landscape = !!opt.landscape;
+  this.split = opt.split || Math.max(1, Math.round(this.N * 0.4));
+  this.usable = this.landscape ? (16838 - 1134 - 850) : (11906 - 1418 - 850);
+  var tot = widths.reduce(function (a, b) { return a + b; }, 0), self = this;
+  this.tw = widths.map(function (w) { return Math.round(w / tot * self.usable); });
+  this.tSize = this.N <= 6 ? 22 : this.N <= 8 ? 20 : this.N <= 12 ? 17 : 14;
+  this.children = [];
+  this.pendingHead = null;
+}
+DSheet.prototype.runs = function (t, st, size) {
+  var D = this.D, out = [];
+  String(t == null ? '' : t).split('\n').forEach(function (l, k) {
+    out.push(new D.TextRun({ text: l, bold: !!st.b, italics: !!st.i, underline: st.u ? { type: D.UnderlineType.SINGLE } : undefined, size: st.size ? st.size * 2 : size, font: FONT, break: k > 0 ? 1 : undefined }));
+  });
+  return out;
+};
+DSheet.prototype.al = function (h) { var A = this.D.AlignmentType; return h === 'center' ? A.CENTER : h === 'right' ? A.RIGHT : h === 'justify' ? A.JUSTIFIED : A.LEFT; };
+DSheet.prototype.p = function (t, st, extra) {
+  st = st || {}; extra = extra || {};
+  var o = { alignment: this.al(st.h || extra.h || 'justify'), spacing: { before: 0, after: extra.after == null ? 60 : extra.after, line: 264 }, children: this.runs(t, st, extra.size || 26) };
+  if (extra.border) o.border = extra.border;
+  if (extra.indent) o.indent = extra.indent;
+  return new this.D.Paragraph(o);
+};
+DSheet.prototype.noBorders = function () {
+  var B = this.D.BorderStyle, nb = { style: B.NONE, size: 0, color: 'FFFFFF' };
+  return { top: nb, bottom: nb, left: nb, right: nb, insideHorizontal: nb, insideVertical: nb };
+};
+DSheet.prototype.cellNB = function (children, width) {
+  var D = this.D, B = D.BorderStyle, nb = { style: B.NONE, size: 0, color: 'FFFFFF' };
+  return new D.TableCell({ children: children.length ? children : [new D.Paragraph('')], width: { size: width, type: D.WidthType.DXA }, borders: { top: nb, bottom: nb, left: nb, right: nb } });
+};
+DSheet.prototype.leftW = function () { return Math.round(this.usable * (this.landscape ? 0.4 : 0.42)); };
+DSheet.prototype.header = function (mau, capTren, ten, ph, soLine, dateLine) {
+  var D = this.D, self = this, lw = this.leftW(), rw = this.usable - lw;
+  this.children.push(this.p('Mẫu số ' + mau, { b: true, h: 'right' }, { after: 0 }));
+  this.children.push(this.p(KEM_THEO, { i: true, h: 'right' }, { size: 22, after: 120 }));
+  var name = up(ten) || ph;
+  var L = [this.p(up(capTren), { b: true, h: 'center' }, { size: 24, after: 0 }), this.p(name, { b: true, h: 'center' }, { size: 24, after: 0 }),
+    this.p('', { h: 'center' }, { size: 8, after: 80, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: '000000', space: 1 } }, indent: { left: Math.round(lw * 0.3), right: Math.round(lw * 0.3) } })];
+  var R = [this.p('CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM', { b: true, h: 'center' }, { size: 24, after: 0 }), this.p('Độc lập - Tự do - Hạnh phúc', { b: true, u: true, h: 'center' }, { size: 26, after: 0 }), this.p('', { h: 'center' }, { size: 8, after: 80 })];
+  if (soLine || dateLine) { L.push(this.p(soLine || '', { h: 'center' }, { after: 0 })); R.push(this.p(dateLine || '', { i: true, h: 'center' }, { after: 0 })); }
+  this.children.push(new D.Table({ width: { size: this.usable, type: D.WidthType.DXA }, columnWidths: [lw, rw], borders: this.noBorders(),
+    rows: [new D.TableRow({ children: [this.cellNB(L, lw), this.cellNB(R, rw)] })] }));
+  this.children.push(this.p('', {}, { after: 120 }));
+};
+DSheet.prototype.title = function (lines) {
+  var self = this;
+  lines.forEach(function (t, i) { self.children.push(self.p(t, { b: true, h: 'center' }, { size: i === 0 ? 28 : 26, after: 40 })); });
+  this.children.push(this.p('', {}, { after: 60 }));
+};
+DSheet.prototype.line = function (t, st) { this.children.push(this.p(t, st || {}, {})); };
+DSheet.prototype.blank = function () { this.children.push(this.p('', {}, { after: 60 })); };
+DSheet.prototype.pageBreak = function () { this.children.push(new this.D.Paragraph({ children: [new this.D.PageBreak()] })); };
+DSheet.prototype.unit = function (t) { this.children.push(this.p(t || 'Đơn vị tính: đồng', { i: true, h: 'right' }, { size: 22, after: 40 })); };
+DSheet.prototype.note = function (t) { this.children.push(this.p(t, { i: true }, { size: 22, after: 60 })); };
+DSheet.prototype.tableHead = function (head, nHead) { this.pendingHead = { head: head, n: nHead }; };
+DSheet.prototype.tcell = function (text, st, c1, cs, rs, h) {
+  var D = this.D, w = 0; for (var c = c1; c < c1 + cs; c++) w += this.tw[c - 1];
+  var o = { children: [new D.Paragraph({ alignment: this.al(h), spacing: { before: 0, after: 0 }, children: this.runs(text, st, this.tSize) })],
+    width: { size: w, type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER, margins: { top: 30, bottom: 30, left: 60, right: 60 } };
+  if (cs > 1) o.columnSpan = cs;
+  if (rs > 1) o.rowSpan = rs;
+  return new D.TableCell(o);
+};
+DSheet.prototype.tableBody = function (rows, numCols) {
+  var D = this.D, self = this, trs = [];
+  var ph = this.pendingHead; this.pendingHead = null;
+  if (ph) {
+    var covered = {};
+    ph.head.forEach(function (h) {
+      for (var r = h.r; r < h.r + (h.rs || 1); r++) for (var c = h.c; c < h.c + (h.cs || 1); c++) if (r !== h.r || c !== h.c) covered[r + ':' + c] = (r === h.r) ? 'col' : 'row';
+    });
+    for (var r = 0; r < ph.n; r++) {
+      var cells = [];
+      for (var c = 1; c <= this.N; c++) {
+        var h = ph.head.filter(function (x) { return x.r === r && x.c === c; })[0];
+        if (h) cells.push(this.tcell(h.t, { b: h.b !== false, i: !!h.i, size: h.size && h.size < 10 ? h.size * this.tSize / 22 : undefined }, c, h.cs || 1, h.rs || 1, 'center'));
+      }
+      trs.push(new D.TableRow({ children: cells, tableHeader: true }));
+    }
+  }
+  var ct = computeTable(rows, numCols);
+  rows.forEach(function (row, i) {
+    var cells = [];
+    row.cells.forEach(function (spec, j) {
+      var c = j + 1;
+      if (row.span && j > 1) return;
+      var isNum = numCols.indexOf(c) >= 0, v = ct.disp[i][j];
+      var t = isNum && typeof v === 'number' ? fmtNum(v) : (v == null ? '' : String(v));
+      var al = (row.h && row.h[j]) || (isNum ? 'right' : (j === 0 ? 'center' : 'left'));
+      cells.push(self.tcell(t, { b: !!row.b, i: !!row.i }, c, row.span && j === 1 ? self.N - 1 : 1, 1, al));
+    });
+    trs.push(new D.TableRow({ children: cells }));
+  });
+  this.children.push(new D.Table({ width: { size: this.usable, type: D.WidthType.DXA }, columnWidths: this.tw, layout: D.TableLayoutType.FIXED, rows: trs }));
+};
+DSheet.prototype.twoCol = function (items) {
+  var D = this.D, self = this, lw = this.leftW(), rw = this.usable - lw, L = [], R = [];
+  items.forEach(function (it) {
+    if (it.gap) { for (var k = 0; k < it.gap; k++) { L.push(self.p('', {}, { after: 0 })); R.push(self.p('', {}, { after: 0 })); } return; }
+    L.push(self.p(it[0] ? it[0].t : '', it[0] ? { b: it[0].b, i: it[0].i, h: it[0].h || 'center' } : {}, { size: it[0] && it[0].size ? it[0].size * 2 : 26, after: 0 }));
+    R.push(self.p(it[1] ? it[1].t : '', it[1] ? { b: it[1].b, i: it[1].i, h: it[1].h || 'center' } : {}, { size: it[1] && it[1].size ? it[1].size * 2 : 26, after: 0 }));
+  });
+  this.children.push(new D.Table({ width: { size: this.usable, type: D.WidthType.DXA }, columnWidths: [lw, rw], borders: this.noBorders(),
+    rows: [new D.TableRow({ children: [this.cellNB(L, lw), this.cellNB(R, rw)] })] }));
+};
+DSheet.prototype.sign = function (left, right, ngay) { this.children.push(this.p('', {}, { after: 60 })); this.twoCol(signItems(left, right, ngay)); };
+DSheet.prototype.doc = function () {
+  var D = this.D;
+  return new D.Document({
+    creator: 'Công cụ lập mẫu biểu quyết toán TT 73/2026/TT-BTC',
+    styles: { default: { document: { run: { font: FONT, size: 26 } } } },
+    sections: [{ properties: { page: { size: { width: 11906, height: 16838, orientation: this.landscape ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT },
+      margin: this.landscape ? { top: 1134, bottom: 1134, left: 1134, right: 850 } : { top: 1134, bottom: 1134, left: 1418, right: 850 } } },
+      children: this.children }]
+  });
+};
+
+/* ---------- Khối nguồn vốn (Mẫu 01, 08, 10) ---------- */
+function vonRows(st, cols) {
+  /* cols: array of field names (or functions) for numeric columns, starting at column 3 */
+  var nv = st.nguonVon || [];
+  var rows = [];
+  function items(k, prefix) {
+    return nv.filter(function (x) { return x.nhom === k; }).map(function (x, i) {
+      return { id: k + '_' + i, cells: [null, prefix + txt(x.ten, 'Vốn...')].concat(cols.map(function (f) { return typeof f === 'function' ? f(x) : n(x[f]); })), i: true };
+    });
+  }
+  function group(id, stt, ten, sumIds, st2) {
+    return { id: id, cells: [stt, ten].concat(cols.map(function () { return { sum: sumIds }; })), b: st2 && st2.b, i: st2 && st2.i };
+  }
+  var tw = items('DTC_TW', '+ '), dp = items('DTC_DP', '+ '), tk = items('DTC_THUKHAC', '+ ');
+  var ctw = items('CTX_TW', '+ '), cdp = items('CTX_DP', '+ ');
+  var nk = items('NSKHAC', '- '), kh = items('KHAC', '- ');
+  var ids = function (a) { return a.map(function (x) { return x.id; }); };
+  rows.push(group('T', '', 'Tổng cộng (1+2+3+4)', ['G1', 'G2', 'G3', 'G4'], { b: true }));
+  rows.push(group('G1', '1', 'Vốn đầu tư công', ['G11', 'G12'], { b: true }));
+  rows.push(group('G11', '1.1', 'Vốn ngân sách nhà nước', ['TW1', 'DP1'], { b: true, i: true }));
+  rows.push(group('TW1', '', '- Vốn ngân sách trung ương', ids(tw))); rows = rows.concat(tw);
+  rows.push(group('DP1', '', '- Vốn ngân sách địa phương', ids(dp))); rows = rows.concat(dp);
+  rows.push(group('G12', '1.2', 'Vốn từ nguồn thu hợp pháp khác', ids(tk), { b: true, i: true })); rows = rows.concat(tk);
+  rows.push(group('G2', '2', 'Vốn chi thường xuyên', ['TW2', 'DP2'], { b: true }));
+  rows.push(group('TW2', '', '- Vốn ngân sách trung ương', ids(ctw))); rows = rows.concat(ctw);
+  rows.push(group('DP2', '', '- Vốn ngân sách địa phương', ids(cdp))); rows = rows.concat(cdp);
+  rows.push(group('G3', '3', 'Vốn ngân sách nhà nước khác không thuộc phạm vi điều chỉnh của pháp luật về đầu tư công', ids(nk), { b: true })); rows = rows.concat(nk);
+  rows.push(group('G4', '4', 'Vốn khác (nếu có)', ids(kh), { b: true })); rows = rows.concat(kh);
+  return rows;
+}
+function vonHead(cols) {
+  var h = [{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Nội dung' }];
+  cols.forEach(function (t, i) { h.push({ r: 0, c: 3 + i, t: t }); });
+  return h;
+}
+var T_TMDT = 'Tổng mức đầu tư (của dự án, dự án thành phần, tiểu dự án độc lập) hoặc dự toán (công trình, hạng mục công trình độc lập) được phê duyệt hoặc điều chỉnh lần cuối';
+
+function chiPhiRows(st, R, cols, tvTen) {
+  /* cols: array of 'goc'|'deNghi'|'chenh'|'duyet' */
+  var rows = [{ id: 'T', cells: ['', 'Tổng số'], b: true }];
+  KM.forEach(function (k, i) {
+    var d = R.km[k.k];
+    rows.push({ id: k.k, cells: [String(i + 1), k.k === 'TV' && tvTen ? tvTen : k.ten] });
+  });
+  rows.forEach(function (row, idx) {
+    cols.forEach(function (c, j) {
+      var colNo = 3 + j;
+      if (row.id === 'T') { row.cells.push({ sum: KM.map(function (k) { return k.k; }) }); return; }
+      var d = R.km[row.id];
+      if (c === 'goc') row.cells.push(d[R.base]);
+      else if (c === 'deNghi') row.cells.push(d.deNghi);
+      else if (c === 'duyet') row.cells.push(d.duyet);
+      else if (c === 'chenh') {
+        row.cells.push({ f: (function (cc) { return function (L, rowOf, rr) { return L(cc - 1) + rr + '-' + L(cc - 2) + rr; }; })(colNo), r: d.deNghi - d[R.base] });
+      }
+    });
+  });
+  /* total row chenh: replace by formula too */
+  var tIdx = cols.indexOf('chenh');
+  if (tIdx >= 0) rows[0].cells[2 + tIdx] = { f: (function (cc) { return function (L, rowOf, rr) { return L(cc - 1) + rr + '-' + L(cc - 2) + rr; }; })(3 + tIdx), r: R.tongDeNghi - R.tongGoc };
+  return rows;
+}
+
+function info(st) { return st.info || {}; }
+function soLine(i, suffix) { return 'Số: ' + txt(i.soBC, '......') + '/' + suffix; }
+
+/* ---------- Mẫu 01 ---------- */
+function m01(W, st) {
+  var i = info(st), R = calc(st);
+  var S = W.sheet('Mẫu 01', [7, 46, 22, 18, 22], { split: 2 });
+  S.header('01/QTDA', i.capTren, i.chuDauTu, 'TÊN CHỦ ĐẦU TƯ', soLine(i, 'BC-THQTDA'), ngayThang(i.diaDanh, i.ngayLap));
+  S.title(['BÁO CÁO', 'Tổng hợp quyết toán vốn đầu tư dự án']);
+  S.line('- Tên dự án: ' + txt(i.tenDuAn) + '; Giá trị tổng mức đầu tư được phê duyệt hoặc điều chỉnh lần cuối: ' + (i.tmdtDuAn ? n(i.tmdtDuAn).toLocaleString('vi-VN') : '...') + ' đồng.');
+  S.line('- Tên dự án thành phần, tiểu dự án độc lập (nếu có): ' + txt(i.tenDATP, 'Không có') + (i.tenDATP ? '; Giá trị tổng mức đầu tư được phê duyệt hoặc điều chỉnh lần cuối: ' + n(i.tmdtDATP).toLocaleString('vi-VN') + ' đồng.' : '.'));
+  S.line('- Tên công trình, hạng mục công trình độc lập (nếu có): ' + txt(i.tenCT, 'Không có') + (i.tenCT ? '; Giá trị dự toán được phê duyệt hoặc điều chỉnh lần cuối: ' + n(i.duToanCT).toLocaleString('vi-VN') + ' đồng.' : '.'));
+  S.line('- Chủ đầu tư: ' + txt(i.chuDauTu));
+  S.line('I. Vốn đầu tư:', { b: true });
+  S.unit();
+  S.tableHead(vonHead([T_TMDT, 'Số vốn được giao', 'Số vốn đã giải ngân']), 1, [96]);
+  S.tableBody(vonRows(st, ['tmdt', 'giao', 'giaiNgan']), [3, 4, 5]);
+  S.blank();
+  S.line('II. Chi phí đầu tư:', { b: true });
+  S.unit('Đơn vị: đồng');
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Nội dung chi phí' }, { r: 0, c: 3, t: T_TMDT },
+    { r: 0, c: 4, t: 'Giá trị đề nghị quyết toán' }, { r: 0, c: 5, t: 'Giá trị đề nghị quyết toán tăng (+), giảm (-) so với tổng mức đầu tư hoặc dự toán được phê duyệt hoặc điều chỉnh lần cuối' },
+    { r: 1, c: 1, t: '1', b: false }, { r: 1, c: 2, t: '2', b: false }, { r: 1, c: 3, t: '3', b: false }, { r: 1, c: 4, t: '4', b: false }, { r: 1, c: 5, t: '5 = 4 - 3', b: false }], 2, [110, 16]);
+  S.tableBody(chiPhiRows(st, R, ['goc', 'deNghi', 'chenh']), [3, 4, 5]);
+  S.blank();
+  var f = function (x) { return n(x).toLocaleString('vi-VN'); };
+  S.line('III. Chi phí đầu tư được phép không tính vào giá trị tài sản: ' + f(R.khongTinh) + ' đồng; trong đó:', { b: true });
+  S.line('1. Chi phí thiệt hại do các nguyên nhân bất khả kháng: ' + f(R.thietHai) + ' đồng.');
+  S.line('2. Chi phí không tạo nên tài sản: ' + f(R.khongTaoTS) + ' đồng.');
+  S.line('IV. Giá trị tài sản hình thành: ' + f(R.giaTriTS) + ' đồng.', { b: true });
+  thuyetMinh(S, st, 'V. Thuyết minh báo cáo quyết toán:');
+  S.sign(['NGƯỜI LẬP BIỂU', '(Ký, ghi rõ họ tên)', txt(i.nguoiLap, '')], ['CHỦ ĐẦU TƯ', '(Ký, đóng dấu, ghi rõ họ tên)', txt(i.thuTruong, '')]);
+}
+function thuyetMinh(S, st, head) {
+  var t = st.thuyetMinh || {};
+  S.line(head, { b: true });
+  S.line('1. Tình hình thực hiện dự án:');
+  S.line('a) Thuận lợi, khó khăn: ' + txt(t.thuanLoi, ''));
+  S.line('b) Những thay đổi nội dung của dự án so với quyết định đầu tư được phê duyệt:');
+  S.line('- Quy mô, kết cấu công trình, hình thức quản lý dự án, thay đổi chủ đầu tư, đấu thầu, vốn đầu tư, tổng mức đầu tư: ' + txt(t.tdQuyMo, 'Không có'));
+  S.line('- Thiết kế kỹ thuật, dự toán được phê duyệt: ' + txt(t.tdThietKe, 'Không có'));
+  S.line('- Các nội dung chi phí đã thực hiện: ' + txt(t.tdChiPhi, ''));
+  S.line('- Thay đổi khác (nếu có): ' + txt(t.tdKhac, 'Không có'));
+  S.line('c) Tình hình thực hiện kết luận thanh tra, kiểm toán, kiểm tra, điều tra và bản án có hiệu lực của các cơ quan pháp luật (nếu có): ' + txt(t.thanhTra, 'Không có'));
+  S.line('d) Các nội dung khác (nếu có): ' + txt(t.khac, 'Không có'));
+  S.line('2. Nhận xét, đánh giá thực hiện dự án:');
+  S.line('- Chấp hành trình tự thủ tục quản lý dự án theo quy định tại pháp luật ngân sách nhà nước, đầu tư công, xây dựng, đấu thầu và các văn bản quy phạm pháp luật khác có liên quan đến thực hiện dự án: ' + txt(t.nxChapHanh, ''));
+  S.line('- Công tác quản lý vốn, tài sản trong quá trình đầu tư: ' + txt(t.nxQuanLyVon, ''));
+  S.line('3. Kiến nghị để giải quyết các vướng mắc, tồn tại của dự án (nếu có): ' + txt(t.kienNghi, 'Không có'));
+}
+
+/* ---------- Mẫu 02 ---------- */
+function m02(W, st) {
+  var i = info(st);
+  var S = W.sheet('Mẫu 02', [7, 40, 20, 14, 24, 14], { split: 2 });
+  S.header('02/QTDA', i.capTren, i.chuDauTu, 'TÊN CHỦ ĐẦU TƯ', null, null);
+  S.title(['DANH MỤC VĂN BẢN']);
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Tên văn bản' }, { r: 0, c: 3, cs: 2, t: T_KH }, { r: 0, c: 5, t: 'Cơ quan ban hành' }, { r: 0, c: 6, t: 'Ghi chú' },
+    { r: 1, c: 1, rs: 2, t: '1', b: false }, { r: 1, c: 2, rs: 2, t: '2', b: false }, { r: 1, c: 3, cs: 2, t: '3', b: false }, { r: 1, c: 5, rs: 2, t: '4', b: false }, { r: 1, c: 6, rs: 2, t: '5', b: false },
+    { r: 2, c: 3, t: 'Ký hiệu' }, { r: 2, c: 4, t: 'Ngày tháng năm ban hành' }], 3, [34, 16, 34]);
+  var vb = st.vanBan || [], rows = [];
+  [['PL', 'I', 'Các văn bản pháp lý'], ['HD', 'II', 'Hợp đồng, phụ lục hợp đồng (nếu có), hợp đồng bổ sung (nếu có)'],
+   ['KL', 'III', 'Kết luận của các cơ quan Thanh tra, Kiểm toán nhà nước, kiểm tra, kết quả điều tra của các cơ quan pháp luật']].forEach(function (g) {
+    rows.push({ cells: [g[1], g[2], '', '', '', ''], b: true });
+    var it = vb.filter(function (x) { return x.nhom === g[0]; });
+    if (!it.length) rows.push({ cells: ['', 'Không có', '', '', '', ''], i: true });
+    it.forEach(function (x, k) { var sn = soNgay(x); rows.push({ cells: [String(k + 1), txt(x.ten, ''), sn.kh, sn.ngay, txt(x.coQuan, ''), txt(x.ghiChu, '')], h: [null, null, null, 'center'] }); });
+  });
+  S.tableBody(rows, []);
+  S.sign(['NGƯỜI LẬP BIỂU', '(Ký, ghi rõ họ tên)', txt(i.nguoiLap, '')], ['CHỦ ĐẦU TƯ', '(Ký, đóng dấu, ghi rõ họ tên)', txt(i.thuTruong, '')], ngayThang(i.diaDanh, i.ngayLap));
+  S.note('Ghi chú: Trường hợp dự án được cơ quan nhà nước có thẩm quyền cho thực hiện theo cơ chế đặc thù (như: Chương trình mục tiêu quốc gia, dự án khẩn cấp, dự án đặc biệt...) thì văn bản pháp lý và hồ sơ tài liệu liên quan được ghi theo các quy định cơ chế đặc thù được cấp có thẩm quyền ban hành.');
+}
+
+/* ---------- Mẫu 03 ---------- */
+function m03(W, st) {
+  var i = info(st), gn = st.giaiNgan || [];
+  var S = W.sheet('Mẫu 03', [6, 34, 15, 15, 15, 14, 15, 15, 15, 14, 13, 10], { landscape: true, split: 4 });
+  S.header('03/QTDA', i.capTren, i.chuDauTu, 'TÊN CHỦ ĐẦU TƯ', null, null);
+  S.title(['BẢNG ĐỐI CHIẾU SỐ LIỆU']);
+  S.line('Tên dự án: ' + txt(i.tenDuAn));
+  S.line('Mã dự án: ' + txt(i.maDuAn));
+  if (i.tenCT) S.line('Tên công trình, hạng mục công trình độc lập: ' + i.tenCT);
+  S.line('Chủ đầu tư: ' + txt(i.chuDauTu));
+  S.line('Cơ quan thanh toán: ' + txt(i.coQuanThanhToan));
+  S.line('I. Tình hình giải ngân:', { b: true });
+  S.unit('Đơn vị: đồng');
+  S.tableHead([
+    { r: 0, c: 1, rs: 3, t: 'Số TT' }, { r: 0, c: 2, rs: 3, t: 'Nội dung' },
+    { r: 0, c: 3, cs: 4, t: 'Số liệu của chủ đầu tư' }, { r: 0, c: 7, cs: 4, t: 'Số liệu của cơ quan thanh toán' },
+    { r: 0, c: 11, rs: 3, t: 'Chênh lệch' }, { r: 0, c: 12, rs: 3, t: 'Ghi chú' },
+    { r: 1, c: 3, rs: 2, t: 'Số vốn được giao' }, { r: 1, c: 4, cs: 3, t: 'Số vốn đã giải ngân' },
+    { r: 1, c: 7, rs: 2, t: 'Số vốn được giao' }, { r: 1, c: 8, cs: 3, t: 'Số vốn đã giải ngân' },
+    { r: 2, c: 4, t: 'Tổng số' }, { r: 2, c: 5, t: 'Thanh toán khối lượng hoàn thành' }, { r: 2, c: 6, t: 'Tạm ứng' },
+    { r: 2, c: 8, t: 'Tổng số' }, { r: 2, c: 9, t: 'Thanh toán khối lượng hoàn thành' }, { r: 2, c: 10, t: 'Tạm ứng' },
+    { r: 3, c: 1, t: '1', b: false }, { r: 3, c: 2, t: '2', b: false }, { r: 3, c: 3, t: '3', b: false }, { r: 3, c: 4, t: '4=5+6', b: false },
+    { r: 3, c: 5, t: '5', b: false }, { r: 3, c: 6, t: '6', b: false }, { r: 3, c: 7, t: '7', b: false }, { r: 3, c: 8, t: '8=9+10', b: false },
+    { r: 3, c: 9, t: '9', b: false }, { r: 3, c: 10, t: '10', b: false }, { r: 3, c: 11, t: '11=8-4', b: false }, { r: 3, c: 12, t: '12', b: false }
+  ], 4, [24, 22, 48, 16]);
+  var years = []; gn.forEach(function (x) { var y = txt(x.nam, '...'); if (years.indexOf(y) < 0) years.push(y); });
+  years.sort();
+  function rowFor(id, stt, ten, recs, sumIds, st2) {
+    var cells = [stt, ten];
+    var get = function (f) { return sumBy(recs, function (x) { return x[f]; }); };
+    var spec = function (f) { return sumIds ? { sum: sumIds } : get(f); };
+    cells.push(spec('cdtGiao'));
+    cells.push({ f: function (L, ro, rr) { return 'E' + rr + '+F' + rr; }, r: get('cdtKL') + get('cdtTU') });
+    cells.push(spec('cdtKL')); cells.push(spec('cdtTU'));
+    cells.push(spec('kbGiao'));
+    cells.push({ f: function (L, ro, rr) { return 'I' + rr + '+J' + rr; }, r: get('kbKL') + get('kbTU') });
+    cells.push(spec('kbKL')); cells.push(spec('kbTU'));
+    cells.push({ f: function (L, ro, rr) { return 'H' + rr + '-D' + rr; }, r: (get('kbKL') + get('kbTU')) - (get('cdtKL') + get('cdtTU')) });
+    var gc = recs.map(function (x) { return x.ghiChu; }).filter(Boolean).join('; ');
+    cells.push(gc);
+    return { id: id, cells: cells, b: st2 && st2.b, i: st2 && st2.i };
+  }
+  var rows = [];
+  rows.push(rowFor('LK', '1', 'Luỹ kế từ khởi công', gn, null, { b: true }));
+  NHOM_03.forEach(function (g) { rows.push(rowFor('LK_' + g.k, '', g.ten, gn.filter(function (x) { return x.nhom === g.k; }))); });
+  rows.push({ id: 'CT', cells: ['2', 'Chi tiết theo năm', '', '', '', '', '', '', '', '', '', ''], b: true });
+  years.forEach(function (y, yi) {
+    var ry = gn.filter(function (x) { return txt(x.nam, '...') === y; });
+    rows.push(rowFor('Y' + yi, '2.' + (yi + 1), 'Năm ' + y, ry, null, { b: true, i: true }));
+    NHOM_03.forEach(function (g) { rows.push(rowFor('Y' + yi + '_' + g.k, '', g.ten, ry.filter(function (x) { return x.nhom === g.k; }))); });
+  });
+  S.tableBody(rows, [3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  S.blank();
+  var k = st.kb03 || {};
+  S.line('II. Nhận xét, giải thích nguyên nhân chênh lệch, kiến nghị của cơ quan thanh toán:', { b: true });
+  S.line('1. Nhận xét về việc chấp hành các quy định của nhà nước liên quan đến giải ngân, quyết toán: ' + txt(k.nhanXet));
+  S.line('2. Giải thích nguyên nhân chênh lệch số liệu (nếu có): ' + txt(k.giaiThich));
+  S.line('3. Kiến nghị: ' + txt(k.kienNghi));
+  S.twoCol([
+    [{ t: 'Ngày ... tháng ... năm ...', i: true }, { t: 'Ngày ... tháng ... năm ...', i: true }],
+    [{ t: 'CHỦ ĐẦU TƯ', b: true }, { t: 'THỦ TRƯỞNG CƠ QUAN THANH TOÁN', b: true }],
+    [{ t: '(Ký, đóng dấu, ghi rõ họ tên)', i: true }, { t: '(Ký, đóng dấu, ghi rõ họ tên)', i: true }],
+    { gap: 3 },
+    [{ t: txt(i.thuTruong, ''), b: true }, { t: txt(k.thuTruong, ''), b: true }]]);
+  S.note('Ghi chú: Đối chiếu chi tiết vốn đã giải ngân đến ngày khóa sổ để lập báo cáo quyết toán của dự án. Trường hợp dự án có nhiều nguồn vốn, nhiều cơ quan thanh toán, chủ đầu tư có trách nhiệm đối chiếu số liệu với từng cơ quan để tổng hợp báo cáo quyết toán của dự án.');
+}
+
+/* ---------- Mẫu 04 ---------- */
+function m04(W, st) {
+  var i = info(st), R = calc(st);
+  var S = W.sheet('Mẫu 04', [7, 40, 19, 19, 18, 30], { split: 2 });
+  S.header('04/QTDA', i.capTren, i.chuDauTu, 'TÊN CHỦ ĐẦU TƯ', null, null);
+  S.title(['CHI TIẾT CHI PHÍ ĐẦU TƯ ĐỀ NGHỊ QUYẾT TOÁN']);
+  S.unit('Đơn vị: đồng');
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Nội dung chi phí' },
+    { r: 0, c: 3, t: 'Tổng mức đầu tư (của dự án, dự án thành phần, tiểu dự án độc lập) được phê duyệt hoặc điều chỉnh lần cuối' },
+    { r: 0, c: 4, t: 'Tổng dự toán (dự toán công trình, hạng mục công trình độc lập) được phê duyệt hoặc điều chỉnh lần cuối' },
+    { r: 0, c: 5, t: 'Giá trị đề nghị quyết toán' }, { r: 0, c: 6, t: 'Nguyên nhân tăng, giảm' },
+    { r: 1, c: 1, t: '1', b: false }, { r: 1, c: 2, t: '2', b: false }, { r: 1, c: 3, t: '3', b: false }, { r: 1, c: 4, t: '4', b: false }, { r: 1, c: 5, t: '5', b: false }, { r: 1, c: 6, t: '6', b: false }], 2, [96, 16]);
+  var rows = [{ id: 'T', cells: ['', 'Tổng số (I+II+III+IV+V+VI+VII)', { sum: KM.map(function (k) { return k.k; }) }, { sum: KM.map(function (k) { return k.k; }) }, { sum: KM.map(function (k) { return k.k; }) }, ''], b: true }];
+  KM.forEach(function (k) {
+    var d = R.km[k.k];
+    if (!k.detail) {
+      rows.push({ id: k.k, cells: [k.la, k.ten, d.tmdt, d.duToan, d.deNghi, d.rows.map(function (x) { return x.nguyenNhan; }).filter(Boolean).join('; ')], b: true });
+      return;
+    }
+    var ids = d.rows.map(function (x, j) { return k.k + '_' + j; });
+    rows.push({ id: k.k, cells: [k.la, k.ten, { sum: ids }, { sum: ids }, { sum: ids }, ''], b: true });
+    d.rows.forEach(function (x, j) { rows.push({ id: k.k + '_' + j, cells: [String(j + 1), txt(x.noiDung, ''), n(x.tmdt), n(x.duToan), n(x.deNghi), txt(x.nguyenNhan, '')] }); });
+  });
+  S.tableBody(rows, [3, 4, 5]);
+  S.sign(['NGƯỜI LẬP BIỂU', '(Ký, ghi rõ họ tên)', txt(i.nguoiLap, '')], ['CHỦ ĐẦU TƯ', '(Ký, đóng dấu, ghi rõ họ tên)', txt(i.thuTruong, '')], ngayThang(i.diaDanh, i.ngayLap));
+  S.note('Ghi chú: Tại cột 6 chủ đầu tư căn cứ các quy định của pháp luật về ngân sách nhà nước, đầu tư công, xây dựng, đấu thầu, thanh tra, kiểm toán và các quy định khác của pháp luật liên quan đến thực hiện dự án để ghi rõ nguyên nhân tăng, giảm của cột 5 so với cột 3, 4 (chủ đầu tư ghi trực tiếp vào mẫu biểu hoặc lập thành Phụ lục riêng để ghi nội dung này).');
+}
+
+/* ---------- Mẫu 05 ---------- */
+function m05(W, st) {
+  var i = info(st), ts = st.taiSan || [];
+  var S = W.sheet('Mẫu 05', [6, 38, 9, 9, 16, 18, 14, 22], { split: 3 });
+  S.header('05/QTDA', i.capTren, i.chuDauTu, 'TÊN CHỦ ĐẦU TƯ', null, null);
+  S.title(['CHI TIẾT GIÁ TRỊ TÀI SẢN HÌNH THÀNH']);
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Tên và ký hiệu tài sản; quy mô, công suất (riêng đối với thiết bị ghi rõ thêm chủng loại, xuất xứ, năm sản xuất)' },
+    { r: 0, c: 3, t: 'Đơn vị tính' }, { r: 0, c: 4, t: 'Số lượng' }, { r: 0, c: 5, t: 'Giá đơn vị (đồng)' }, { r: 0, c: 6, t: 'Tổng nguyên giá (đồng)' },
+    { r: 0, c: 7, t: 'Ngày đưa tài sản vào sử dụng' }, { r: 0, c: 8, t: 'Đơn vị tiếp nhận sử dụng (nếu có)' }], 1, [80]);
+  var rows = ts.map(function (x, j) {
+    return { id: 'R' + j, cells: [String(j + 1), txt(x.ten, ''), txt(x.dvt, ''), n(x.sl), n(x.donGia),
+      { f: function (L, ro, rr) { return 'D' + rr + '*E' + rr; }, r: n(x.sl) * n(x.donGia) }, fmtDate(x.ngaySD), txt(x.donViNhan, '')] };
+  });
+  if (!rows.length) rows.push({ cells: ['', 'Không có', '', '', '', '', '', ''], i: true });
+  else rows.push({ id: 'T', cells: ['', 'Tổng cộng', '', '', '', { sum: ts.map(function (x, j) { return 'R' + j; }) }, '', ''], b: true });
+  S.tableBody(rows, [4, 5, 6]);
+  S.sign(['NGƯỜI LẬP BIỂU', '(Ký, ghi rõ họ tên)', txt(i.nguoiLap, '')], ['CHỦ ĐẦU TƯ', '(Ký, đóng dấu, ghi rõ họ tên)', txt(i.thuTruong, '')], ngayThang(i.diaDanh, i.ngayLap));
+}
+
+/* ---------- Mẫu 06 ---------- */
+function m06(W, st) {
+  var i = info(st), vt = st.vatTu || [];
+  var S = W.sheet('Mẫu 06', [6, 36, 10, 10, 16, 18, 28], { split: 3 });
+  S.header('06/QTDA', i.capTren, i.chuDauTu, 'TÊN CHỦ ĐẦU TƯ', null, null);
+  S.title(['CHI TIẾT GIÁ TRỊ VẬT TƯ, VẬT LIỆU, THIẾT BỊ TỒN ĐỌNG']);
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Danh mục' }, { r: 0, c: 3, t: 'Đơn vị tính' }, { r: 0, c: 4, t: 'Số lượng' },
+    { r: 0, c: 5, t: 'Giá đơn vị (đồng)' }, { r: 0, c: 6, t: 'Giá trị còn lại (đồng)' }, { r: 0, c: 7, t: 'Đơn vị tiếp nhận hoặc xử lý theo quy định (nếu có)' }], 1, [48]);
+  var rows = [];
+  [['I', 'I', 'Vật tư, vật liệu, thiết bị tồn đọng giao cho đơn vị tiếp nhận'], ['II', 'II', 'Vật tư, vật liệu, thiết bị tồn đọng xử lý theo quy định']].forEach(function (g) {
+    var it = vt.filter(function (x) { return (x.nhom || 'I') === g[0]; });
+    rows.push({ id: g[0], cells: [g[1], g[2], '', '', '', { sum: it.map(function (x, j) { return g[0] + '_' + j; }) }, ''], b: true });
+    if (!it.length) rows.push({ cells: ['', 'Không có', '', '', '', '', ''], i: true });
+    it.forEach(function (x, j) { rows.push({ id: g[0] + '_' + j, cells: [String(j + 1), txt(x.ten, ''), txt(x.dvt, ''), n(x.sl), n(x.donGia), n(x.conLai), txt(x.donVi, '')] }); });
+  });
+  S.tableBody(rows, [4, 5, 6]);
+  S.sign(['NGƯỜI LẬP BIỂU', '(Ký, ghi rõ họ tên)', txt(i.nguoiLap, '')], ['CHỦ ĐẦU TƯ', '(Ký, đóng dấu, ghi rõ họ tên)', txt(i.thuTruong, '')], ngayThang(i.diaDanh, i.ngayLap));
+  S.note('Ghi chú: Trường hợp không có nội dung phát sinh thì ghi cụ thể "không có" vào biểu.');
+}
+
+/* ---------- Mẫu 07 ---------- */
+function m07(W, st) {
+  var i = info(st), cn = st.congNo || [];
+  var S = W.sheet('Mẫu 07', [6, 30, 28, 17, 17, 16, 16, 14], { split: 3 });
+  S.header('07/QTDA', i.capTren, i.chuDauTu, 'TÊN CHỦ ĐẦU TƯ', null, null);
+  S.title(['TÌNH HÌNH CÔNG NỢ CỦA DỰ ÁN']);
+  S.unit('Đơn vị: đồng');
+  S.tableHead([{ r: 0, c: 1, rs: 2, t: 'Số TT' }, { r: 0, c: 2, rs: 2, t: 'Tên cá nhân, đơn vị thực hiện' }, { r: 0, c: 3, rs: 2, t: 'Nội dung công việc, hợp đồng thực hiện' },
+    { r: 0, c: 4, rs: 2, t: 'Giá trị đề nghị quyết toán' }, { r: 0, c: 5, rs: 2, t: 'Số vốn đã giải ngân' }, { r: 0, c: 6, cs: 2, t: 'Công nợ đến ngày khoá sổ lập báo cáo quyết toán' },
+    { r: 0, c: 8, rs: 2, t: 'Ghi chú' }, { r: 1, c: 6, t: 'Phải thu' }, { r: 1, c: 7, t: 'Phải trả' },
+    { r: 2, c: 1, t: '1', b: false }, { r: 2, c: 2, t: '2', b: false }, { r: 2, c: 3, t: '3', b: false }, { r: 2, c: 4, t: '4', b: false },
+    { r: 2, c: 5, t: '5', b: false }, { r: 2, c: 6, t: '6 = 5 - 4', b: false }, { r: 2, c: 7, t: '7 = 4 - 5', b: false }, { r: 2, c: 8, t: '8', b: false }], 3, [34, 22, 16]);
+  var rows = cn.map(function (x, j) {
+    var a = n(x.deNghi), b = n(x.giaiNgan);
+    return { id: 'R' + j, cells: [String(j + 1), txt(x.ten, ''), txt(x.noiDung, ''), a, b,
+      { f: function (L, ro, rr) { return 'MAX(0,E' + rr + '-D' + rr + ')'; }, r: Math.max(0, b - a) },
+      { f: function (L, ro, rr) { return 'MAX(0,D' + rr + '-E' + rr + ')'; }, r: Math.max(0, a - b) }, txt(x.ghiChu, '')] };
+  });
+  if (!rows.length) rows.push({ cells: ['', 'Không có', '', '', '', '', '', ''], i: true });
+  var ids = cn.map(function (x, j) { return 'R' + j; });
+  rows.push({ id: 'T', cells: ['', 'Tổng cộng', '', { sum: ids }, { sum: ids }, { sum: ids }, { sum: ids }, ''], b: true, h: [null, 'center'] });
+  S.tableBody(rows, [4, 5, 6, 7]);
+  S.sign(['NGƯỜI LẬP BIỂU', '(Ký, ghi rõ họ tên)', txt(i.nguoiLap, '')], ['CHỦ ĐẦU TƯ', '(Ký, đóng dấu, ghi rõ họ tên)', txt(i.thuTruong, '')], ngayThang(i.diaDanh, i.ngayLap));
+  S.note('Ghi chú: Trường hợp không có nội dung phát sinh thì ghi cụ thể "không có" vào biểu. Xác định rõ khoản phải thu, phải trả cụ thể của từng cá nhân, tổ chức. Cột 3: Trường hợp không có hợp đồng thì ghi nội dung công việc; trường hợp có hợp đồng thì ghi số và ngày, tháng, năm của hợp đồng.');
+}
+
+/* ---------- Mẫu 08 ---------- */
+function m08(W, st) {
+  var i = info(st), R = calc(st);
+  var S = W.sheet('Mẫu 08', [7, 46, 22, 18, 22], { split: 2 });
+  S.header('08/QTDA', i.capTren, i.chuDauTu, 'TÊN CHỦ ĐẦU TƯ', soLine(i, 'BC-THQTDA'), ngayThang(i.diaDanh, i.ngayLap));
+  S.title(['BÁO CÁO', 'Quyết toán vốn đầu tư dự án', 'Dự án: ' + txt(i.tenDuAn)]);
+  S.line('(Dùng cho dự án quy hoạch, dự án chuẩn bị đầu tư, dự án dừng thực hiện chưa có khối lượng thi công xây dựng, lắp đặt thiết bị)', { i: true, h: 'center' });
+  S.line('I. Văn bản pháp lý:', { b: true });
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Tên văn bản' }, { r: 0, c: 3, cs: 2, t: T_KH }, { r: 0, c: 5, t: 'Tên cơ quan ban hành' },
+    { r: 1, c: 1, rs: 2, t: '1', b: false }, { r: 1, c: 2, rs: 2, t: '2', b: false }, { r: 1, c: 3, cs: 2, t: '3', b: false }, { r: 1, c: 5, rs: 2, t: '4', b: false },
+    { r: 2, c: 3, t: 'Ký hiệu' }, { r: 2, c: 4, t: 'Ngày tháng năm ban hành' }], 3, [34, 16, 34]);
+  var p = st.phapLy08 || {}, vb = st.vanBan || [];
+  var fixed = [['qd', 'Quyết định phê duyệt dự án, dự toán'], ['ct', 'Chủ trương lập quy hoạch hoặc chuẩn bị đầu tư dự án'],
+    ['dc', 'Văn bản phê duyệt đề cương (đối với dự án quy hoạch)'], ['dt', 'Văn bản phê duyệt dự toán chi phí'],
+    ['da', 'Văn bản phê duyệt dự án quy hoạch hoặc dự án chuẩn bị đầu tư'], ['dung', 'Văn bản cho phép dừng thực hiện']];
+  var rows = [{ cells: ['I', 'Hồ sơ pháp lý', '', '', ''], b: true }];
+  fixed.forEach(function (f, k) { var x = p[f[0]] || {}, sn = soNgay(x); rows.push({ cells: [String(k + 1), f[1], sn.kh || (sn.ngay ? '' : 'Không có'), sn.ngay, txt(x.coQuan, '')], h: [null, null, null, 'center'] }); });
+  rows.push({ cells: ['7', 'Các văn bản khác có liên quan', '', '', ''] });
+  vb.filter(function (x) { return x.nhom === 'PL'; }).forEach(function (x) { var sn = soNgay(x); rows.push({ cells: ['', '- ' + txt(x.ten, ''), sn.kh, sn.ngay, txt(x.coQuan, '')], h: [null, null, null, 'center'] }); });
+  rows.push({ cells: ['II', 'Hợp đồng, phụ lục hợp đồng (nếu có)', '', '', ''], b: true });
+  var hd = vb.filter(function (x) { return x.nhom === 'HD'; });
+  if (!hd.length) rows.push({ cells: ['', 'Không có', '', '', ''], i: true });
+  hd.forEach(function (x, k) { var sn = soNgay(x); rows.push({ cells: [String(k + 1), txt(x.ten, ''), sn.kh, sn.ngay, txt(x.coQuan, '')], h: [null, null, null, 'center'] }); });
+  rows.push({ cells: ['III', 'Kết luận của cơ quan Thanh tra, Kiểm toán nhà nước, kiểm tra, kết quả điều tra của các cơ quan pháp luật', '', '', ''], b: true });
+  var kl = vb.filter(function (x) { return x.nhom === 'KL'; });
+  if (!kl.length) rows.push({ cells: ['', 'Không có', '', '', ''], i: true });
+  kl.forEach(function (x, k) { var sn = soNgay(x); rows.push({ cells: [String(k + 1), txt(x.ten, ''), sn.kh, sn.ngay, txt(x.coQuan, '')], h: [null, null, null, 'center'] }); });
+  S.tableBody(rows, []);
+  S.blank();
+  S.line('II. Thực hiện đầu tư:', { b: true });
+  S.line('1. Vốn đầu tư:');
+  S.unit();
+  S.tableHead(vonHead([T_TMDT, 'Số vốn được giao', 'Số vốn đã giải ngân']), 1, [96]);
+  S.tableBody(vonRows(st, ['tmdt', 'giao', 'giaiNgan']), [3, 4, 5]);
+  S.blank();
+  S.line('2. Chi phí đầu tư:');
+  S.unit('Đơn vị: đồng');
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Nội dung chi phí' }, { r: 0, c: 3, t: T_TMDT },
+    { r: 0, c: 4, t: 'Giá trị đề nghị quyết toán' }, { r: 0, c: 5, t: 'Giá trị đề nghị quyết toán tăng (+), giảm (-) so với tổng mức đầu tư hoặc dự toán được phê duyệt hoặc điều chỉnh lần cuối' },
+    { r: 1, c: 1, t: '1', b: false }, { r: 1, c: 2, t: '2', b: false }, { r: 1, c: 3, t: '3', b: false }, { r: 1, c: 4, t: '4', b: false }, { r: 1, c: 5, t: '5 = 4 - 3', b: false }], 2, [110, 16]);
+  S.tableBody(chiPhiRows(st, R, ['goc', 'deNghi', 'chenh']), [3, 4, 5]);
+  S.blank();
+  var f = function (x) { return n(x).toLocaleString('vi-VN'); };
+  S.line('3. Chi phí đầu tư không tính vào giá trị tài sản: ' + f(R.khongTinh) + ' đồng; trong đó:');
+  S.line('3.1. Chi phí thiệt hại do các nguyên nhân bất khả kháng: ' + f(R.thietHai) + ' đồng');
+  S.line('3.2. Chi phí không tạo nên tài sản: ' + f(R.khongTaoTS) + ' đồng');
+  S.line('4. Giá trị tài sản hình thành: ' + f(R.giaTriTS) + ' đồng');
+  S.line('5. Các nội dung khác (nếu có): ' + txt((st.thuyetMinh || {}).noiDungKhac08, 'Không có'));
+  thuyetMinh(S, st, 'III. Thuyết minh báo cáo quyết toán');
+  S.sign(['NGƯỜI LẬP BIỂU', '(Ký, ghi rõ họ tên)', txt(i.nguoiLap, '')], ['CHỦ ĐẦU TƯ', '(Ký, đóng dấu, ghi rõ họ tên)', txt(i.thuTruong, '')], ngayThang(i.diaDanh, i.ngayLap));
+  S.note('Ghi chú: Trường hợp dự án được cơ quan nhà nước có thẩm quyền cho thực hiện theo cơ chế đặc thù (như: Chương trình mục tiêu quốc gia, dự án khẩn cấp, dự án đặc biệt...) thì văn bản pháp lý và hồ sơ tài liệu liên quan được ghi theo các quy định cơ chế đặc thù được cấp có thẩm quyền ban hành.');
+}
+
+/* ---------- Mẫu 09 ---------- */
+function m09(W, st) {
+  var d = st.m09 || {}, rowsIn = d.rows || [];
+  var S = W.sheet('Mẫu 09', [6, 28, 17, 14, 14, 14, 15, 12, 14, 15, 11], { landscape: true, split: 4 });
+  S.header('09/QTDA', d.capTren, d.donVi, 'ĐƠN VỊ TỔNG HỢP BÁO CÁO', 'Số: ' + txt(d.so, '...') + '/BC-QTDA', ngayThang(d.diaDanh, d.ngay));
+  S.title(['BÁO CÁO', 'Kết quả phê duyệt tổng quyết toán vốn đầu tư dự án quan trọng quốc gia']);
+  S.line('Kính gửi: Thủ tướng Chính phủ.', { h: 'center' });
+  S.line('Tên dự án: ' + txt(d.tenDuAn));
+  S.line('Quyết định phê duyệt dự án: ' + txt(d.qdDuAn));
+  S.line('Quy mô công trình chính: ' + txt(d.quyMo));
+  S.line('Thời gian khởi công - hoàn thành công trình chính: ' + txt(d.thoiGian));
+  S.line('Tổng mức đầu tư được phê duyệt theo Quyết định ' + txt(d.qdTmdt) + ' là: ' + txt(d.tmdt));
+  S.line('Tổng mức đầu tư điều chỉnh theo Quyết định ' + txt(d.qdTmdtDC, '...') + ' là: ' + txt(d.tmdtDC));
+  S.line('Đơn vị tổng hợp báo cáo (bộ, cơ quan trung ương và địa phương giao quản lý dự án thành phần chính hoặc làm đầu mối tổng hợp dự án): ' + txt(d.donVi));
+  S.line('Đơn vị phê duyệt quyết toán các dự án thành phần, tiểu dự án, gồm: ' + txt(d.donViPD));
+  S.line('Kết quả phê duyệt quyết toán toàn bộ dự án:');
+  S.unit('Đơn vị: triệu đồng');
+  S.tableHead([{ r: 0, c: 1, rs: 3, t: 'Số TT' }, { r: 0, c: 2, rs: 3, t: 'Nội dung' }, { r: 0, c: 3, rs: 3, t: 'Chủ đầu tư' },
+    { r: 0, c: 4, rs: 3, t: 'Tổng mức đầu tư được phê duyệt hoặc điều chỉnh lần cuối của dự án' }, { r: 0, c: 5, rs: 3, t: 'Giá trị quyết toán do chủ đầu tư đề nghị' },
+    { r: 0, c: 6, rs: 3, t: 'Số vốn đã giải ngân' }, { r: 0, c: 7, cs: 4, t: 'Quyết định phê duyệt quyết toán' }, { r: 0, c: 11, rs: 3, t: 'Ghi chú' },
+    { r: 1, c: 7, cs: 2, t: T_KH }, { r: 1, c: 9, rs: 2, t: 'Giá trị được phê duyệt' }, { r: 1, c: 10, rs: 2, t: 'Người ký, chức vụ' },
+    { r: 2, c: 7, t: 'Ký hiệu' }, { r: 2, c: 8, t: 'Ngày tháng năm ban hành' }], 3, [24, 34, 34]);
+  var groups = []; rowsIn.forEach(function (x) { var g = txt(x.nhom, 'Dự án chính'); if (groups.indexOf(g) < 0) groups.push(g); });
+  var rows = [{ id: 'T', cells: ['', 'Tổng số (' + groups.map(function (g, k) { return k + 1; }).join('+') + ')', '', { sum: groups.map(function (g, k) { return 'G' + k; }) }, { sum: groups.map(function (g, k) { return 'G' + k; }) }, { sum: groups.map(function (g, k) { return 'G' + k; }) }, '', '', { sum: groups.map(function (g, k) { return 'G' + k; }) }, '', ''], b: true }];
+  groups.forEach(function (g, k) {
+    var it = rowsIn.filter(function (x) { return txt(x.nhom, 'Dự án chính') === g; });
+    var ids = it.map(function (x, j) { return 'G' + k + '_' + j; });
+    rows.push({ id: 'G' + k, cells: [String(k + 1), g, '', { sum: ids }, { sum: ids }, { sum: ids }, '', '', { sum: ids }, '', ''], b: true });
+    it.forEach(function (x, j) { var sn = soNgay({ kyHieu: x.qdSo, ngay: x.qdNgay }); rows.push({ id: 'G' + k + '_' + j, cells: ['', '- ' + txt(x.noiDung, ''), txt(x.cdt, ''), n(x.tmdt), n(x.deNghi), n(x.giaiNgan), sn.kh, sn.ngay, n(x.qdGiaTri), txt(x.nguoiKy, ''), txt(x.ghiChu, '')], h: [null, null, null, null, null, null, null, 'center'] }); });
+  });
+  S.tableBody(rows, [4, 5, 6, 9]);
+  S.twoCol([
+    [{ t: 'Nơi nhận:', b: true, i: true, h: 'left' }, { t: 'THỦ TRƯỞNG ĐƠN VỊ TỔNG HỢP BÁO CÁO', b: true }],
+    [{ t: txt(d.noiNhan, '(Ghi theo quy định tại khoản 1 Điều 5 Nghị định số 193/2026/NĐ-CP ngày 01/6/2026 của Chính phủ)'), i: true, size: 10, h: 'left' }, { t: '(Ký, đóng dấu, ghi rõ họ tên)', i: true }],
+    { gap: 3 },
+    [null, { t: txt(d.thuTruong, ''), b: true }]]);
+}
+
+/* ---------- Mẫu 10 ---------- */
+function m10(W, st) {
+  var i = info(st), R = calc(st), d = st.m10 || {};
+  var S = W.sheet('Mẫu 10', [7, 50, 26, 22], { split: 2 });
+  S.header('10/QTDA', d.capTren, d.coQuan, 'CƠ QUAN PHÊ DUYỆT', 'Số: ' + txt(d.so, '...') + '/QĐ-' + txt(d.kyHieu, '...'), ngayThang(d.diaDanh || i.diaDanh, d.ngay));
+  S.title(['QUYẾT ĐỊNH', 'Về việc phê duyệt quyết toán vốn đầu tư ' + txt(d.doiTuongTen, '(của dự án, dự án thành phần, tiểu dự án độc lập, công trình, hạng mục công trình độc lập)'), txt(d.thamQuyen, 'THẨM QUYỀN BAN HÀNH').toUpperCase()]);
+  String(txt(d.canCu, 'Căn cứ: ...')).split(/\n+/).forEach(function (l) { S.line(l, { i: true }); });
+  S.line('QUYẾT ĐỊNH:', { b: true, h: 'center' });
+  S.line('Điều 1. Phê duyệt quyết toán vốn đầu tư ' + txt(d.doiTuongTen, '(của dự án, dự án thành phần, tiểu dự án độc lập, công trình, hạng mục công trình độc lập)'), { b: true });
+  S.line('- Tên dự án: ' + txt(i.tenDuAn));
+  S.line('- Tên dự án thành phần, tiểu dự án độc lập, công trình, hạng mục công trình độc lập (nếu có): ' + txt(i.tenDATP || i.tenCT, 'Không có'));
+  S.line('- Chủ đầu tư: ' + txt(i.chuDauTu));
+  S.line('- Địa điểm xây dựng: ' + txt(i.diaDiem));
+  S.line('- Thời gian (ngày, tháng, năm) khởi công, hoàn thành (thực tế): ' + fmtDate(i.ngayKhoiCong) + ' - ' + fmtDate(i.ngayHoanThanh));
+  S.line('Điều 2. Kết quả đầu tư', { b: true });
+  S.line('1. Chi phí đầu tư:');
+  S.unit();
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Nội dung' }, { r: 0, c: 3, t: T_TMDT }, { r: 0, c: 4, t: 'Giá trị quyết toán được phê duyệt' }], 1, [96]);
+  S.tableBody(chiPhiRows(st, R, ['goc', 'duyet'], 'Tư vấn xây dựng'), [3, 4]);
+  S.blank();
+  S.line('2. Vốn đầu tư:');
+  S.unit();
+  S.tableHead(vonHead([T_TMDT, 'Giá trị quyết toán được phê duyệt']).concat([]), 1, [96]);
+  S.tableBody(vonRows(st, ['tmdt', function (x) { return (x.duyet === '' || x.duyet == null) ? n(x.giaiNgan) : n(x.duyet); }]), [3, 4]);
+  S.blank();
+  var f = function (x) { return n(x).toLocaleString('vi-VN'); };
+  S.line('3. Chi phí đầu tư được phép không tính vào giá trị tài sản: ' + f(R.thietHaiDuyet + R.khongTaoTSDuyet) + ' đồng; trong đó:');
+  S.line('3.1. Chi phí thiệt hại do các nguyên nhân bất khả kháng: ' + f(R.thietHaiDuyet) + ' đồng.');
+  S.line('3.2. Chi phí không tạo nên tài sản: ' + f(R.khongTaoTSDuyet) + ' đồng.');
+  S.line('4. Giá trị tài sản hình thành: ' + f(R.giaTriTSDuyet) + ' đồng, chi tiết tại phụ lục số ' + txt(d.phuLucTS, '...') + ' kèm theo (nếu có).');
+  S.line('5. Giá trị vật tư, vật liệu, thiết bị tồn đọng (nếu có): ' + f(R.vatTu) + ' đồng.');
+  S.line('Điều 3. Trách nhiệm của chủ đầu tư và các đơn vị liên quan', { b: true });
+  S.line('1. Trách nhiệm của chủ đầu tư');
+  var tt = sumBy(st.nguonVon || [], function (x) { return (x.tatToan === '' || x.tatToan == null) ? ((x.duyet === '' || x.duyet == null) ? n(x.giaiNgan) : n(x.duyet)) : n(x.tatToan); });
+  S.line('1.1. Được phép tất toán chi phí và vốn đầu tư là: ' + f(tt) + ' đồng; chi tiết:');
+  S.unit();
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Nội dung' }, { r: 0, c: 3, t: 'Số tiền' }, { r: 0, c: 4, t: 'Ghi chú' }], 1, [22]);
+  var vr = vonRows(st, [function (x) { return (x.tatToan === '' || x.tatToan == null) ? ((x.duyet === '' || x.duyet == null) ? n(x.giaiNgan) : n(x.duyet)) : n(x.tatToan); }]);
+  vr.forEach(function (r) { r.cells.push(''); });
+  vr[0].cells[1] = 'Tổng số (1+2+3+4)';
+  S.tableBody(vr, [3]);
+  S.blank();
+  S.line('1.2. Các khoản công nợ tính đến ngày ' + fmtDate(d.ngayCongNo || i.ngayKhoaSo) + ':');
+  S.line('- Tổng nợ phải thu: ' + f(d.phaiThu === '' || d.phaiThu == null ? R.phaiThu : d.phaiThu) + ' đồng.');
+  S.line('- Tổng nợ phải trả: ' + f(d.phaiTra === '' || d.phaiTra == null ? R.phaiTra : d.phaiTra) + ' đồng.');
+  S.line('Các khoản phải thu, phải trả của từng đơn vị, cá nhân được chi tiết tại phụ lục số ' + txt(d.phuLucCN, '...') + ' kèm theo (nếu có).');
+  S.line('2. Trách nhiệm của các đơn vị liên quan (nếu có): ' + txt(d.trachNhiemKhac, 'Không có'));
+  S.line('3. Các nghiệp vụ khác (nếu có): ' + txt(d.nghiepVuKhac, 'Không có'));
+  S.line('Điều 4: Trách nhiệm thi hành', { b: true });
+  S.line(txt(d.thiHanh, 'Chủ đầu tư, các cơ quan, đơn vị liên quan chịu trách nhiệm thi hành Quyết định này./.'));
+  S.twoCol([
+    [{ t: 'Nơi nhận:', b: true, i: true, h: 'left' }, { t: 'NGƯỜI CÓ THẨM QUYỀN PHÊ DUYỆT QUYẾT TOÁN', b: true }],
+    [{ t: txt(d.noiNhan, '- Chủ đầu tư;\n- Cơ quan quản lý cấp trên của chủ đầu tư;\n- Cơ quan thanh toán;\n- Người có thẩm quyền quyết định đầu tư;\n- Cơ quan chủ trì thẩm tra quyết toán;\n- Lưu: VT.'), i: true, size: 10, h: 'left' }, { t: '(Ký, đóng dấu, ghi rõ họ tên)', i: true }],
+    { gap: 3 },
+    [null, { t: txt(d.nguoiKy, ''), b: true }]]);
+}
+
+/* ---------- Mẫu 11 ---------- */
+function m11(W, st) {
+  var d = st.m11 || {}, vals = d.vals || {};
+  /* Phần văn bản */
+  var S = W.sheet('Mẫu 11', [6, 50, 10, 9, 11, 11, 11, 11, 11, 11, 11, 9, 11, 11, 11, 11, 11, 11, 11], { landscape: true, split: 6 });
+  S.header('11/QTDA', d.capTren, d.donVi, 'ĐƠN VỊ BÁO CÁO', 'Số: ' + txt(d.so, '...') + '/' + txt(d.kyHieu, '...') + '-BCQTDA', ngayThang(d.diaDanh, d.ngay));
+  S.line('V/v báo cáo tình hình quyết toán dự án sử dụng vốn đầu tư công trong năm ' + txt(d.nam), { i: true });
+  S.line('Kính gửi: Bộ Tài chính.', { h: 'center', b: true });
+  S.line('Căn cứ quy định tại Nghị định số 193/2026/NĐ-CP ngày 01 tháng 6 năm 2026 của Chính phủ quy định về quyết toán vốn đầu tư dự án và Thông tư số 73/2026/TT-BTC ngày 25 tháng 6 năm 2026 của Bộ trưởng Bộ Tài chính quy định về hệ thống mẫu biểu sử dụng trong công tác quyết toán vốn đầu tư dự án; ' + txt(d.donVi) + ' báo cáo tình hình quyết toán dự án sử dụng vốn đầu tư công trong năm ' + txt(d.nam) + ' như sau:');
+  if (d.khongPhatSinh) {
+    S.line('Trong năm báo cáo không có phát sinh.', { b: true });
+  } else {
+    S.line('1. Tình hình quyết toán vốn đầu tư công dự án trong năm báo cáo (chi tiết theo biểu đính kèm).');
+    S.line('2. Tồn tại, vướng mắc trong công tác quyết toán vốn đầu tư công dự án: ' + txt(d.tonTai, 'Không có'));
+    S.line('3. Đề xuất và kiến nghị về công tác quyết toán vốn đầu tư công dự án: ' + txt(d.deXuat, 'Không có'));
+  }
+  S.twoCol([
+    [{ t: 'Nơi nhận:', b: true, i: true, h: 'left' }, { t: 'THỦ TRƯỞNG ĐƠN VỊ BÁO CÁO', b: true }],
+    [{ t: '- Như trên;\n- Các đơn vị liên quan (nếu có);\n- Lưu: ...', i: true, size: 10, h: 'left' }, { t: '(Ký, đóng dấu, ghi rõ họ tên)', i: true }],
+    { gap: 3 },
+    [null, { t: txt(d.thuTruong, ''), b: true }]]);
+  S.blank();
+  if (d.khongPhatSinh) return;
+  /* Biểu tổng hợp */
+  S.pageBreak(); S.line('ĐƠN VỊ GỬI BÁO CÁO: ' + txt(d.donVi, ''), { b: true });
+  S.title(['TỔNG HỢP BÁO CÁO TÌNH HÌNH QUYẾT TOÁN DỰ ÁN SỬ DỤNG VỐN ĐẦU TƯ CÔNG TRONG NĂM ' + txt(d.nam), '(Kèm theo văn bản số ' + txt(d.so, '...') + ' ngày ' + fmtDate(d.ngay) + ' của ' + txt(d.donVi) + ')']);
+  S.unit('Đơn vị: tỷ đồng');
+  var H = [{ r: 0, c: 1, rs: 3, t: 'Số TT' }, { r: 0, c: 2, rs: 3, t: 'Nội dung' }, { r: 0, c: 3, rs: 3, t: 'Tổng số dự án' },
+    { r: 0, c: 4, cs: 8, t: 'Trong thời gian quyết toán theo quy định' }, { r: 0, c: 12, cs: 8, t: 'Vi phạm quy định về thời gian quyết toán' }];
+  [4, 12].forEach(function (c0) {
+    H.push({ r: 1, c: c0, rs: 2, t: 'Số dự án' }, { r: 1, c: c0 + 1, cs: 2, t: 'Tổng mức đầu tư được duyệt hoặc điều chỉnh lần cuối của dự án' },
+      { r: 1, c: c0 + 3, rs: 2, t: 'Giá trị đề nghị quyết toán hoặc giá trị khối lượng hoàn thành được nghiệm thu', size: 9 },
+      { r: 1, c: c0 + 4, rs: 2, t: 'Giá trị quyết toán được duyệt (nếu có)', size: 9 }, { r: 1, c: c0 + 5, rs: 2, t: 'Vốn đã giải ngân' },
+      { r: 1, c: c0 + 6, cs: 2, t: 'Vốn đầu tư công còn lại phải bố trí đến thời điểm báo cáo so với giá trị quyết toán được duyệt hoặc giá trị đề nghị quyết toán hoặc giá trị khối lượng hoàn thành được nghiệm thu', size: 8 },
+      { r: 2, c: c0 + 1, t: 'Tổng số', size: 9 }, { r: 2, c: c0 + 2, t: 'Trong đó: ngân sách trung ương', size: 9 },
+      { r: 2, c: c0 + 6, t: 'Tổng số', size: 9 }, { r: 2, c: c0 + 7, t: 'Trong đó: ngân sách trung ương', size: 9 });
+  });
+  H.push({ r: 3, c: 1, t: '1', b: false }, { r: 3, c: 2, t: '2', b: false }, { r: 3, c: 3, t: '3=4+12', b: false });
+  for (var c = 4; c <= 19; c++) H.push({ r: 3, c: c, t: String(c), b: false });
+  S.tableHead(H, 4, [22, 80, 60, 16]);
+  var rows = M11_ROWS.map(function (m) {
+    var cells = [m.stt, m.ten, { f: function (L, ro, rr) { return 'D' + rr + '+L' + rr; }, r: 0 }];
+    for (var c2 = 4; c2 <= 19; c2++) {
+      if (m.sum) cells.push({ sum: m.sum }); else cells.push(n((vals[m.id] || {})[c2]));
+    }
+    return { id: m.id, cells: cells, b: !!m.b };
+  });
+  /* tính kết quả cột 3 */
+  var cache = {};
+  function v(id, c3) {
+    var key = id + ':' + c3; if (key in cache) return cache[key];
+    var m = M11_ROWS.filter(function (x) { return x.id === id; })[0];
+    var res = m.sum ? m.sum.reduce(function (a, k) { return a + v(k, c3); }, 0) : n((vals[id] || {})[c3]);
+    cache[key] = res; return res;
+  }
+  rows.forEach(function (r) { r.cells[2].r = v(r.id, 4) + v(r.id, 12); });
+  S.tableBody(rows, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
+  S.note('Ghi chú: Số liệu báo cáo của đơn vị được tổng hợp từ tất cả các dự án đầu tư công (gồm nhiệm vụ, dự án, dự án thành phần, tiểu dự án có quyết định phê duyệt riêng) hoàn thành và dừng thực hiện do đơn vị mình quản lý. Không tổng hợp báo cáo công trình, hạng mục công trình độc lập hoàn thành. Cột 10 và cột 18: Chỉ báo cáo vốn đầu tư công còn lại chưa được bố trí.');
+}
+
+/* ---------- Mẫu 12 ---------- */
+function m12(W, st) {
+  var i = info(st), d = st.m12 || {}, items = d.items || [];
+  var S = W.sheet('Mẫu 12', [7, 46, 26, 18], { split: 2 });
+  S.header('12/QTDA', d.capTren, d.coQuanTT, 'CƠ QUAN CHỦ TRÌ THẨM TRA', null, null);
+  S.title(['PHIẾU GIAO NHẬN', 'Hồ sơ quyết toán vốn đầu tư dự án']);
+  S.line('Đại diện bên giao (người được Chủ đầu tư/Ban Quản lý dự án giao nhiệm vụ): ' + txt(d.benGiao));
+  S.line('Đại diện bên nhận (người được cơ quan chủ trì thẩm tra giao nhiệm vụ): ' + txt(d.benNhan));
+  S.line('Tên dự án: ' + txt(i.tenDuAn));
+  S.line('Mã dự án: ' + txt(i.maDuAn));
+  S.line('Dự án thành phần, tiểu dự án, công trình, hạng mục công trình (nếu có): ' + txt(i.tenDATP || i.tenCT, 'Không có'));
+  var tm = i.doiTuong === 'cong_trinh' ? i.duToanCT : i.tmdtDuAn;
+  S.line('Tổng mức đầu tư, dự toán (công trình, hạng mục công trình) được phê duyệt: ' + (tm ? n(tm).toLocaleString('vi-VN') + ' đồng' : '...'));
+  S.line('Thời gian khởi công: ' + fmtDate(i.ngayKhoiCong));
+  S.line('Thời gian hoàn thành: ' + fmtDate(i.ngayHoanThanh));
+  S.tableHead([{ r: 0, c: 1, t: 'Số TT' }, { r: 0, c: 2, t: 'Danh mục' }, { r: 0, c: 3, t: 'Đơn vị tính' }, { r: 0, c: 4, t: 'Số lượng' }], 1, [22]);
+  var rows = [{ cells: ['I', 'Hồ sơ đã nộp:', '', ''], b: true }];
+  M12_ITEMS.forEach(function (t, k) {
+    var x = items[k] || {};
+    rows.push({ cells: [String(k + 1), t + (x.ghiChu ? ': ' + x.ghiChu : ''), txt(x.dvt, ''), x.sl === '' || x.sl == null ? '' : String(x.sl)], h: [null, null, 'center', 'center'] });
+  });
+  rows.push({ cells: ['II', 'Hồ sơ còn thiếu:', '', ''], b: true });
+  var th = (d.thieu || '').split(/\n+/).filter(Boolean);
+  (th.length ? th : ['Không có']).forEach(function (t, k) { rows.push({ cells: [th.length ? String(k + 1) : '', t, '', ''] }); });
+  rows.push({ cells: ['III', 'Hồ sơ đề nghị bổ sung:', '', ''], b: true });
+  var bs = (d.boSung || '').split(/\n+/).filter(Boolean);
+  (bs.length ? bs : ['Không có']).forEach(function (t, k) { rows.push({ cells: [bs.length ? String(k + 1) : '', t, '', ''] }); });
+  rows.push({ cells: ['', 'Thời hạn hoàn chỉnh hồ sơ nộp trước ngày ' + fmtDate(d.hanHoanChinh), '', ''], span: true });
+  rows.push({ cells: ['', 'Trong quá trình thẩm tra quyết toán, trường hợp phát hiện thiếu hồ sơ hoặc cần bổ sung hồ sơ, cơ quan chủ trì thẩm tra quyết toán có văn bản yêu cầu chủ đầu tư bổ sung. Chủ đầu tư có trách nhiệm bổ sung hồ sơ theo yêu cầu. Thời gian thẩm tra quyết toán được tính từ khi nhận đầy đủ hồ sơ theo yêu cầu.', '', ''], span: true, i: true });
+  S.tableBody(rows, []);
+  S.blank();
+  S.line('Hai bên thống nhất lập phiếu giao nhận hồ sơ quyết toán vốn đầu tư dự án với các nội dung trên đây./.');
+  var nt = ngayThang(d.diaDanh || i.diaDanh, d.ngay);
+  S.twoCol([
+    [{ t: nt, i: true }, { t: nt, i: true }],
+    [{ t: 'BÊN NHẬN HỒ SƠ', b: true }, { t: 'BÊN GIAO HỒ SƠ', b: true }],
+    [{ t: '(Ký, ghi đầy đủ họ tên)', i: true }, { t: '(Ký, ghi đầy đủ họ tên)', i: true }],
+    { gap: 3 },
+    [{ t: txt(d.benNhan, ''), b: true }, { t: txt(d.benGiao, ''), b: true }]]);
+}
+
+var MAU = {
+  '01': { ten: 'Báo cáo tổng hợp quyết toán', fn: m01 },
+  '02': { ten: 'Danh mục văn bản', fn: m02 },
+  '03': { ten: 'Bảng đối chiếu số liệu', fn: m03 },
+  '04': { ten: 'Chi tiết chi phí đề nghị quyết toán', fn: m04 },
+  '05': { ten: 'Chi tiết giá trị tài sản hình thành', fn: m05 },
+  '06': { ten: 'Chi tiết vật tư, thiết bị tồn đọng', fn: m06 },
+  '07': { ten: 'Tình hình công nợ', fn: m07 },
+  '08': { ten: 'Báo cáo quyết toán (chuẩn bị đầu tư, quy hoạch, dừng)', fn: m08 },
+  '09': { ten: 'Kết quả tổng quyết toán dự án quan trọng quốc gia', fn: m09 },
+  '10': { ten: 'Quyết định phê duyệt quyết toán (dự thảo)', fn: m10 },
+  '11': { ten: 'Báo cáo tình hình quyết toán trong năm', fn: m11 },
+  '12': { ten: 'Phiếu giao nhận hồ sơ', fn: m12 }
+};
+function defaultSheets(loai) { return loai === 'B' ? ['03', '07', '08'] : ['01', '02', '03', '04', '05', '06', '07']; }
+
+function buildWorkbook(state, ExcelJS, sheets) {
+  var wb = new ExcelJS.Workbook();
+  wb.creator = 'Công cụ lập mẫu biểu quyết toán TT 73/2026/TT-BTC';
+  wb.created = new Date();
+  wb.calcProperties = { fullCalcOnLoad: true };
+  var W = { sheet: function (name, widths, opt) { return new XSheet(wb, name, widths, opt); } };
+  (sheets || defaultSheets((state.info || {}).loai)).slice().sort().forEach(function (k) { if (MAU[k]) MAU[k].fn(W, state); });
+  var ws = wb.addWorksheet('_DATA', { state: 'veryHidden' });
+  var js = JSON.stringify(state);
+  ws.getCell('A1').value = 'QTDA73-DATA';
+  for (var i = 0, r = 2; i < js.length; i += 30000, r++) ws.getCell('A' + r).value = js.slice(i, i + 30000);
+  return wb;
+}
+function readWorkbookState(wb) {
+  var ws = wb.getWorksheet('_DATA');
+  if (!ws || ws.getCell('A1').value !== 'QTDA73-DATA') return null;
+  var s = '';
+  for (var r = 2; ; r++) { var v = ws.getCell('A' + r).value; if (v == null || v === '') break; s += String(v); }
+  return JSON.parse(s);
+}
+function buildDocx(state, D, key) {
+  var S = null;
+  var W = { sheet: function (name, widths, opt) { S = new DSheet(D, name, widths, opt); return S; } };
+  MAU[key].fn(W, state);
+  return S.doc();
+}
+
+var SAMPLE = {
+  info: { loai: 'A', doiTuong: 'du_an', chuDauTu: 'Ban Quản lý dự án đầu tư xây dựng khu vực X', tenDuAn: 'Cải tạo, nâng cấp trụ sở làm việc', maDuAn: '7xxxxxx',
+    tmdtDuAn: 2000000000, diaDiem: 'Phường Y, Thành phố Z', ngayKhoiCong: '2025-03-01', ngayHoanThanh: '2026-05-30', ngayKhoaSo: '2026-09-30',
+    coQuanThanhToan: 'Kho bạc Nhà nước khu vực ...', diaDanh: 'TP. Hồ Chí Minh', ngayLap: '2026-10-15', soBC: '15', nguoiLap: 'Nguyễn Văn A', thuTruong: 'Trần Văn B' },
+  nguonVon: [{ nhom: 'DTC_DP', ten: 'Vốn ngân sách tỉnh', tmdt: 2000000000, giao: 1950000000, giaiNgan: 1850000000 }],
+  giaiNgan: [
+    { nam: '2025', nhom: 'DTC', cdtGiao: 1200000000, cdtKL: 900000000, cdtTU: 200000000, kbGiao: 1200000000, kbKL: 900000000, kbTU: 200000000 },
+    { nam: '2026', nhom: 'DTC', cdtGiao: 750000000, cdtKL: 750000000, cdtTU: 0, kbGiao: 750000000, kbKL: 750000000, kbTU: 0 }],
+  chiPhi: [
+    { km: 'XD', noiDung: 'Gói thầu số 01: Thi công xây dựng (HĐ số 12/2025/HĐXD)', tmdt: 1600000000, duToan: 1600000000, deNghi: 1520000000, nguyenNhan: 'Giá trúng thầu thấp hơn dự toán' },
+    { km: 'QLDA', noiDung: 'Chi phí quản lý dự án', tmdt: 60000000, duToan: 60000000, deNghi: 55000000, nguyenNhan: 'Theo định mức trên giá trị quyết toán' },
+    { km: 'TV', noiDung: 'Khảo sát, lập báo cáo kinh tế - kỹ thuật (HĐ số 03/2025/HĐTV)', tmdt: 120000000, duToan: 120000000, deNghi: 118000000, nguyenNhan: 'Theo quyết toán A-B' },
+    { km: 'TV', noiDung: 'Giám sát thi công (HĐ số 13/2025/HĐTV)', tmdt: 45000000, duToan: 45000000, deNghi: 42000000, nguyenNhan: 'Theo quyết toán A-B' },
+    { km: 'KHAC', noiDung: 'Bảo hiểm công trình, thẩm tra phê duyệt quyết toán', tmdt: 25000000, duToan: 25000000, deNghi: 20000000, nguyenNhan: '' },
+    { km: 'DP', noiDung: 'Dự phòng', tmdt: 150000000, duToan: 150000000, deNghi: 0, nguyenNhan: 'Không sử dụng' }],
+  khongTS: { thietHai: 0, khongTaoTS: 0 },
+  taiSan: [{ ten: 'Nhà làm việc 2 tầng, cấp III, 450 m2 sàn', dvt: 'Công trình', sl: 1, donGia: 1755000000, ngaySD: '2026-06-01', donViNhan: 'UBND phường Y' }],
+  vatTu: [],
+  congNo: [
+    { ten: 'Công ty Xây dựng C', noiDung: 'HĐ số 12/2025/HĐXD ngày 10/02/2025', deNghi: 1520000000, giaiNgan: 1650000000 },
+    { ten: 'Công ty Tư vấn D', noiDung: 'HĐ số 03/2025/HĐTV ngày 05/01/2025', deNghi: 118000000, giaiNgan: 100000000 },
+    { ten: 'Công ty Tư vấn E', noiDung: 'HĐ số 13/2025/HĐTV ngày 12/02/2025', deNghi: 42000000, giaiNgan: 40000000 },
+    { ten: 'Ban QLDA (chi quản lý dự án)', noiDung: 'Chi phí quản lý dự án', deNghi: 55000000, giaiNgan: 55000000 },
+    { ten: 'Công ty Bảo hiểm F; cơ quan thẩm tra', noiDung: 'Bảo hiểm công trình; chi phí thẩm tra', deNghi: 20000000, giaiNgan: 5000000 }],
+  vanBan: [
+    { nhom: 'PL', ten: 'Quyết định phê duyệt báo cáo kinh tế - kỹ thuật', kyHieu: '101/QĐ-UBND', ngay: '2025-01-20', coQuan: 'UBND ...' },
+    { nhom: 'PL', ten: 'Quyết định phê duyệt kế hoạch lựa chọn nhà thầu', kyHieu: '115/QĐ-UBND', ngay: '2025-01-25', coQuan: 'UBND ...' },
+    { nhom: 'HD', ten: 'Hợp đồng thi công xây dựng', kyHieu: '12/2025/HĐXD', ngay: '2025-02-10', coQuan: 'Ban QLDA – Công ty Xây dựng C' }],
+  thuyetMinh: { thuanLoi: 'Dự án được bố trí vốn kịp thời; mặt bằng sạch.', tdChiPhi: 'Thực hiện đúng các khoản mục chi phí trong tổng mức đầu tư.', nxChapHanh: 'Chấp hành đúng trình tự, thủ tục.', nxQuanLyVon: 'Quản lý, sử dụng vốn đúng mục đích.' },
+  kb03: {}, m09: {}, m10: {}, m11: { vals: {} }, m12: { items: [] }
+};
+
+if (typeof module !== 'undefined') module.exports = { buildDocx: buildDocx, readWorkbookState: readWorkbookState, soNgay: soNgay, buildWorkbook: buildWorkbook, checks: checks, calc: calc, SAMPLE: SAMPLE, MAU: MAU, KM: KM, NHOM_VON: NHOM_VON, NHOM_03: NHOM_03, M11_ROWS: M11_ROWS, M12_ITEMS: M12_ITEMS, defaultSheets: defaultSheets };
+
+</script>
+<script>
+/* Giao diện nhập liệu – mẫu biểu quyết toán TT 73/2026/TT-BTC */
+(function () {
+  var KEY = 'qtda73_v1';
+  var ALL = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
+  var state = blank();
+  function blank() {
+    return { info: { loai: 'A', doiTuong: 'du_an' }, nguonVon: [], giaiNgan: [], chiPhi: [], khongTS: {}, taiSan: [], vatTu: [], congNo: [],
+      vanBan: [], phapLy08: {}, thuyetMinh: {}, kb03: {}, m09: { rows: [] }, m10: {}, m11: { vals: {} }, m12: { items: [] } };
+  }
+  function iso(d) { var m = String(d || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
+  function migrate(st) {
+    function fix(x) { if (x && x.so && !x.kyHieu && !x.ngay) { var r = soNgay(x); x.kyHieu = r.kh; x.ngay = iso(r.ngay); delete x.so; } }
+    (st.vanBan || []).forEach(fix);
+    Object.keys(st.phapLy08 || {}).forEach(function (k) { fix(st.phapLy08[k]); });
+    ((st.m09 || {}).rows || []).forEach(function (x) { if (x.qdSo && !x.qdNgay) { var r = soNgay({ so: x.qdSo }); x.qdSo = r.kh; x.qdNgay = iso(r.ngay); } });
+    return st;
+  }
+  function load() { try { var s = localStorage.getItem(KEY); if (s) state = migrate(Object.assign(blank(), JSON.parse(s))); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function parseNum(s) {
+    s = String(s == null ? '' : s).trim(); if (!s) return '';
+    s = s.replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
+    var x = Number(s); return isFinite(x) ? x : '';
+  }
+  function fmt(v) { if (v === '' || v == null) return ''; var x = Number(v); return isFinite(x) ? x.toLocaleString('vi-VN', { maximumFractionDigits: 3 }) : ''; }
+  function get(path) { var o = state; path.split('.').forEach(function (k) { o = o == null ? undefined : o[k]; }); return o; }
+  function set(path, v) {
+    var ks = path.split('.'), o = state;
+    ks.slice(0, -1).forEach(function (k) { if (o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k]; });
+    o[ks[ks.length - 1]] = v; save(); refreshChecks();
+  }
+  function chips(list) { return el('span', { class: 'chips' }, list.map(function (m) { return el('span', { class: 'chip', text: 'Mẫu ' + m }); })); }
+
+  /* ----- trường đơn ----- */
+  function field(label, path, type, opts) {
+    opts = opts || {};
+    var v = get(path), inp;
+    if (type === 'select') {
+      inp = el('select', { onchange: function () { set(path, inp.value); if (opts.rerender) render(); } },
+        opts.options.map(function (o) { var op = el('option', { value: o[0], text: o[1] }); if (String(v) === o[0]) op.selected = true; return op; }));
+    } else if (type === 'area') {
+      inp = el('textarea', { rows: opts.rows || 3, oninput: function () { set(path, inp.value); } }); inp.value = v || '';
+    } else if (type === 'num') {
+      inp = el('input', { type: 'text', inputmode: 'decimal', class: 'num', oninput: function () { set(path, parseNum(inp.value)); }, onblur: function () { inp.value = fmt(get(path)); } });
+      inp.value = fmt(v);
+    } else if (type === 'check') {
+      inp = el('input', { type: 'checkbox', onchange: function () { set(path, inp.checked); if (opts.rerender) render(); } }); inp.checked = !!v;
+    } else {
+      inp = el('input', { type: type === 'date' ? 'date' : 'text', oninput: function () { set(path, inp.value); } }); inp.value = v || '';
+    }
+    if (opts.ph) inp.setAttribute('placeholder', opts.ph);
+    var lab = el('span', { class: 'lab' }, [label, opts.uses ? chips(opts.uses) : null]);
+    return el('label', { class: 'fld' + (opts.wide ? ' wide' : '') + (type === 'check' ? ' chk' : '') }, [lab, inp, opts.hint ? el('small', { text: opts.hint }) : null]);
+  }
+  function grid(kids) { return el('div', { class: 'grid' }, kids); }
+  function help(title, items) {
+    return el('details', { class: 'help' }, [el('summary', { text: title || 'Hướng dẫn điền từng cột' }),
+      el('dl', {}, [].concat.apply([], items.map(function (x) { return [el('dt', { text: x[0] }), el('dd', { text: x[1] })]; })))]);
+  }
+
+  /* ----- bảng nhập liệu ----- */
+  function table(path, cols, opts) {
+    opts = opts || {};
+    var arr = get(path); if (!Array.isArray(arr)) { arr = []; set(path, arr); }
+    var wrap = el('div', { class: 'tblwrap' });
+    var t = el('table', { class: 'ed' });
+    t.appendChild(el('thead', {}, [el('tr', {}, [el('th', { text: '#' })].concat(cols.map(function (c) { return el('th', { text: c.label, title: c.tip || '', style: c.w ? 'min-width:' + c.w + 'px' : '' }); })).concat([el('th', {})]))]));
+    var tb = el('tbody'), calcCells = [], totCells = [];
+    function upd() {
+      calcCells.forEach(function (x) { x.td.textContent = fmt(x.c.calc(x.row)); });
+      totCells.forEach(function (x) { x.td.textContent = fmt(arr.reduce(function (a, r) { return a + (x.c.calc ? Number(x.c.calc(r)) || 0 : Number(r[x.c.k]) || 0); }, 0)); });
+    }
+    arr.forEach(function (row, i) {
+      var tr = el('tr');
+      tr.appendChild(el('td', { class: 'idx', text: String(i + 1) }));
+      cols.forEach(function (c) {
+        var td = el('td'), inp;
+        if (c.calc) { td.className = 'calc'; td.textContent = fmt(c.calc(row)); calcCells.push({ td: td, c: c, row: row }); tr.appendChild(td); return; }
+        if (c.type === 'select') {
+          if (row[c.k] == null) row[c.k] = c.options[0][0];
+          inp = el('select', { onchange: function () { row[c.k] = inp.value; save(); refreshChecks(); } }, c.options.map(function (o) { var op = el('option', { value: o[0], text: o[1] }); if (row[c.k] === o[0]) op.selected = true; return op; }));
+        } else if (c.type === 'num') {
+          inp = el('input', { type: 'text', inputmode: 'decimal', class: 'num', oninput: function () { row[c.k] = parseNum(inp.value); save(); refreshChecks(); upd(); }, onblur: function () { inp.value = fmt(row[c.k]); } });
+          inp.value = fmt(row[c.k]);
+        } else if (c.type === 'date') {
+          inp = el('input', { type: 'date', oninput: function () { row[c.k] = inp.value; save(); } }); inp.value = row[c.k] || '';
+        } else {
+          inp = el('input', { type: 'text', oninput: function () { row[c.k] = inp.value; save(); refreshChecks(); } }); inp.value = row[c.k] || '';
+        }
+        if (c.ph) inp.setAttribute('placeholder', c.ph);
+        if (c.tip) inp.setAttribute('title', c.tip);
+        td.appendChild(inp); tr.appendChild(td);
+      });
+      tr.appendChild(el('td', {}, [el('button', { class: 'del', title: 'Xóa dòng', text: '×', onclick: function () { arr.splice(i, 1); save(); render(); } })]));
+      tb.appendChild(tr);
+    });
+    if (opts.total) {
+      var tr2 = el('tr', { class: 'tot' }, [el('td', {}), el('td', { text: 'Tổng cộng' })]);
+      cols.slice(1).forEach(function (c) {
+        var td2 = el('td', { class: 'calc' });
+        if (c.type === 'num' || c.calc) totCells.push({ td: td2, c: c });
+        tr2.appendChild(td2);
+      });
+      tr2.appendChild(el('td')); tb.appendChild(tr2); upd();
+    }
+    t.appendChild(tb); wrap.appendChild(t);
+    wrap.appendChild(el('button', { class: 'add', text: '+ Thêm dòng', onclick: function () {
+      var r = {}; cols.forEach(function (c) { if (c.type === 'select') r[c.k] = c.options[0][0]; });
+      if (opts.defaults) Object.assign(r, opts.defaults());
+      arr.push(r); save(); render();
+    } }));
+    var out = el('div', {}, [wrap]);
+    var hl = cols.filter(function (c) { return c.tip; }).map(function (c) { return [c.label, c.tip]; });
+    if (hl.length) out.appendChild(help('Hướng dẫn điền từng cột', hl));
+    return out;
+  }
+
+  function note(html) { return el('div', { class: 'note', html: html }); }
+  function head(t, uses) { return el('div', { class: 'phead' }, [el('h2', { text: t }), uses ? el('div', { class: 'uses' }, ['Dùng cho: ', chips(uses)]) : null]); }
+  function h3(t) { return el('h3', { text: t }); }
+  function capField(path, uses) {
+    return field('Cơ quan cấp trên (dòng 1 góc trái phần đầu văn bản)', path, 'text', { wide: true, uses: uses, ph: 'VD: ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH',
+      hint: 'Tên cơ quan quản lý cấp trên trực tiếp, in hoa đậm ở dòng đầu bên trái. Để trống nếu không có. Dòng thứ hai là tên đơn vị lập văn bản, có gạch ngang ngắn bên dưới.' });
+  }
+
+  /* ----- các trang ----- */
+  var PAGES = [
+    { id: 'chung', ten: 'Thông tin chung', render: function () {
+      var u = state.info.loai === 'B' ? ['03', '07', '08'] : ['01', '02', '03', '04', '05', '06', '07'];
+      return [head('Thông tin chung của dự án', u.concat(['10', '12'])),
+        note('Thông tin dùng chung cho phần đầu, phần chữ ký và các dòng mô tả dự án của mọi mẫu. Số liệu lấy tại <b>ngày khóa sổ</b> lập báo cáo quyết toán hoặc ngày văn bản cho phép dừng có hiệu lực (Điều 3 TT 73/2026/TT-BTC). Mỗi ô có ghi rõ dùng cho mẫu nào.'),
+        grid([
+          field('Loại hồ sơ', 'info.loai', 'select', { rerender: true, wide: true, options: [['A', 'Dự án hoàn thành / dừng có khối lượng thi công, lắp đặt (Mẫu 01–07)'], ['B', 'Quy hoạch, chuẩn bị đầu tư, dừng chưa có khối lượng (Mẫu 03, 07, 08)']],
+            hint: 'Quyết định bộ mẫu bắt buộc (khoản 1, khoản 2 Điều 4 TT 73; khoản 1, 2 Điều 7 NĐ 193). Dự án chỉ có hợp đồng tư vấn, khảo sát, lập báo cáo thì chọn loại thứ hai.' }),
+          field('Đối tượng quyết toán', 'info.doiTuong', 'select', { wide: true, uses: ['01', '08', '10', '12'], options: [['du_an', 'Dự án, dự án thành phần, tiểu dự án độc lập (cột gốc = tổng mức đầu tư)'], ['cong_trinh', 'Công trình, hạng mục công trình độc lập (cột gốc = dự toán)']],
+            hint: 'Quyết định cột "tổng mức đầu tư hoặc dự toán được duyệt" ở phần chi phí lấy theo cột tổng mức đầu tư hay cột dự toán của trang Chi phí.' }),
+          capField('info.capTren', u),
+          field('Tên chủ đầu tư (dòng 2 góc trái)', 'info.chuDauTu', 'text', { wide: true, uses: u, ph: 'VD: BAN QUẢN LÝ DỰ ÁN ĐẦU TƯ XÂY DỰNG KHU VỰC ...', hint: 'Ghi đúng tên trên con dấu. Tên này còn xuất hiện ở dòng "Chủ đầu tư" của Mẫu 01, 03, 10, 12.' }),
+          field('Tên dự án', 'info.tenDuAn', 'text', { wide: true, uses: ['01', '03', '08', '10', '12'], hint: 'Ghi đúng tên trong quyết định phê duyệt dự án (hoặc dự toán) cuối cùng.' }),
+          field('Mã dự án', 'info.maDuAn', 'text', { uses: ['03', '12'], hint: 'Mã dự án đầu tư công do Kho bạc/cơ quan tài chính cấp; ghi đúng trên giấy rút vốn.' }),
+          field('Tổng mức đầu tư được duyệt/điều chỉnh lần cuối (đồng)', 'info.tmdtDuAn', 'num', { uses: ['01', '12'], hint: 'Theo quyết định đầu tư hoặc quyết định điều chỉnh gần nhất còn hiệu lực. Với dự án chuẩn bị đầu tư: ghi giá trị dự toán được duyệt.' }),
+          field('Tên dự án thành phần, tiểu dự án độc lập', 'info.tenDATP', 'text', { uses: ['01', '10', '12'], hint: 'Chỉ ghi khi quyết toán riêng dự án thành phần; để trống thì biểu ghi "Không có".' }),
+          field('Tổng mức đầu tư dự án thành phần (đồng)', 'info.tmdtDATP', 'num', { uses: ['01'] }),
+          field('Tên công trình, hạng mục độc lập', 'info.tenCT', 'text', { uses: ['01', '03', '10', '12'], hint: 'Chỉ ghi khi quyết toán công trình, hạng mục hoàn thành độc lập.' }),
+          field('Dự toán công trình được duyệt (đồng)', 'info.duToanCT', 'num', { uses: ['01', '12'] }),
+          field('Địa điểm xây dựng', 'info.diaDiem', 'text', { uses: ['10'] }),
+          field('Cơ quan thanh toán (Kho bạc)', 'info.coQuanThanhToan', 'text', { uses: ['03'], hint: 'Kho bạc nơi mở tài khoản và rút vốn của dự án.' }),
+          field('Ngày khởi công (thực tế)', 'info.ngayKhoiCong', 'date', { uses: ['10', '12'] }),
+          field('Ngày hoàn thành (thực tế)', 'info.ngayHoanThanh', 'date', { uses: ['10', '12'], hint: 'Theo biên bản nghiệm thu hoàn thành, bàn giao. Là mốc tính thời hạn lập hồ sơ quyết toán (Điều 21 NĐ 193).' }),
+          field('Ngày khóa sổ / ngày văn bản cho phép dừng', 'info.ngayKhoaSo', 'date', { uses: ['03', '07', '10'], hint: 'Mọi số liệu giải ngân, công nợ tính đến ngày này.' }),
+          field('Địa danh (dòng ngày tháng)', 'info.diaDanh', 'text', { uses: u, ph: 'VD: Phường Chánh Hưng', hint: 'Tên đơn vị hành chính nơi ban hành văn bản; ghi trước "ngày ... tháng ... năm".' }),
+          field('Ngày lập báo cáo', 'info.ngayLap', 'date', { uses: u, hint: 'Để trống thì biểu ghi "ngày ... tháng ... năm ..." để điền tay.' }),
+          field('Số báo cáo (phần trước "/BC-THQTDA")', 'info.soBC', 'text', { uses: ['01', '08'], ph: 'VD: 15' }),
+          field('Người lập biểu', 'info.nguoiLap', 'text', { uses: ['01', '02', '04', '05', '06', '07', '08'] }),
+          field('Thủ trưởng chủ đầu tư (người ký)', 'info.thuTruong', 'text', { uses: u })
+        ])];
+    } },
+    { id: 'von', ten: 'Nguồn vốn', render: function () {
+      return [head('Nguồn vốn đầu tư', ['01', '08', '10']),
+        note('Phần I Mẫu 01 (phần II.1 Mẫu 08; Điều 2.2 và Điều 3.1 Mẫu 10). Mỗi nguồn vốn cụ thể là một dòng, ví dụ "Vốn ngân sách tỉnh năm 2025". Biểu tự xếp vào 4 nhóm theo mẫu: (1) vốn đầu tư công gồm NSTW, NSĐP, nguồn thu hợp pháp khác; (2) vốn chi thường xuyên; (3) vốn NSNN khác không thuộc phạm vi đầu tư công (khoản 1 Điều 3 NĐ 193); (4) vốn khác. Tổng cột "đã giải ngân" phải bằng lũy kế Kho bạc xác nhận ở Mẫu 03.'),
+        table('nguonVon', [
+          { k: 'nhom', label: 'Nhóm nguồn', type: 'select', options: NHOM_VON.map(function (x) { return [x.k, x.ten]; }), w: 230, tip: 'Chọn đúng nhóm theo quyết định giao kế hoạch vốn. Nhóm quyết định dòng hiển thị trong Mẫu 01/08/10 và dòng nguồn vốn của Mẫu 03.' },
+          { k: 'ten', label: 'Tên nguồn vốn cụ thể', w: 200, tip: 'VD: "Vốn ngân sách tỉnh", "Vốn xổ số kiến thiết". Hiển thị ở dòng "+ ..." dưới nhóm.' },
+          { k: 'tmdt', label: 'Tổng mức đầu tư/dự toán được duyệt', type: 'num', w: 130, tip: 'Cơ cấu nguồn vốn trong tổng mức đầu tư (hoặc dự toán) được duyệt lần cuối.' },
+          { k: 'giao', label: 'Số vốn được giao', type: 'num', w: 120, tip: 'Lũy kế kế hoạch vốn đã giao các năm, theo các văn bản giao kế hoạch vốn.' },
+          { k: 'giaiNgan', label: 'Số vốn đã giải ngân', type: 'num', w: 120, tip: 'Lũy kế đã giải ngân đến ngày khóa sổ, gồm cả thanh toán khối lượng và tạm ứng chưa thu hồi; khớp Mẫu 03 cột 4.' },
+          { k: 'duyet', label: 'Quyết toán được duyệt (Mẫu 10)', type: 'num', w: 120, tip: 'Chỉ dùng cho dự thảo Mẫu 10 (cơ quan thẩm tra điền). Để trống = lấy số đã giải ngân.' },
+          { k: 'tatToan', label: 'Được phép tất toán (Mẫu 10)', type: 'num', w: 120, tip: 'Số tiền được tất toán tại Điều 3 khoản 1.1 Mẫu 10. Để trống = lấy cột quyết toán được duyệt.' }
+        ], { total: true })];
+    } },
+    { id: 'gn', ten: 'Giải ngân', render: function () {
+      return [head('Bảng đối chiếu số liệu giải ngân', ['03']),
+        note('Mỗi dòng là một nhóm nguồn vốn trong một năm. Phần chủ đầu tư lấy từ giấy rút vốn và giấy đề nghị thanh toán; phần Kho bạc do cơ quan thanh toán xác nhận (khoản 1 Điều 26 NĐ 193). Biểu tự cộng lũy kế từ khởi công và chi tiết từng năm. <b>Tách đúng thanh toán khối lượng hoàn thành và tạm ứng chưa thu hồi</b>: tạm ứng chưa được bù trừ bằng khối lượng nghiệm thu không phải chi phí và sẽ thành khoản phải thu ở Mẫu 07.'),
+        table('giaiNgan', [
+          { k: 'nam', label: 'Năm', w: 60, ph: '2026', tip: 'Năm ngân sách của kế hoạch vốn (ghi 4 chữ số).' },
+          { k: 'nhom', label: 'Nguồn vốn', type: 'select', options: NHOM_03.map(function (x) { return [x.k, x.ten.replace('- ', '').slice(0, 60)]; }), w: 180, tip: 'Bốn nhóm nguồn theo dòng của Mẫu 03.' },
+          { k: 'cdtGiao', label: 'CĐT: vốn được giao', type: 'num', w: 110, tip: 'Cột 3: kế hoạch vốn năm đó theo văn bản giao vốn.' },
+          { k: 'cdtKL', label: 'CĐT: thanh toán KLHT', type: 'num', w: 110, tip: 'Cột 5: số đã thanh toán cho khối lượng hoàn thành đã nghiệm thu (gồm cả phần tạm ứng đã thu hồi).' },
+          { k: 'cdtTU', label: 'CĐT: tạm ứng', type: 'num', w: 100, tip: 'Cột 6: tạm ứng còn dư, chưa thu hồi đến cuối năm/ngày khóa sổ.' },
+          { k: 'kbGiao', label: 'KB: vốn được giao', type: 'num', w: 110, tip: 'Cột 7: theo sổ của Kho bạc.' },
+          { k: 'kbKL', label: 'KB: thanh toán KLHT', type: 'num', w: 110, tip: 'Cột 9: theo sổ của Kho bạc.' },
+          { k: 'kbTU', label: 'KB: tạm ứng', type: 'num', w: 100, tip: 'Cột 10: theo sổ của Kho bạc.' },
+          { calc: function (r) { return (Number(r.kbKL) || 0) + (Number(r.kbTU) || 0) - (Number(r.cdtKL) || 0) - (Number(r.cdtTU) || 0); }, label: 'Chênh lệch (8−4)', w: 90 },
+          { k: 'ghiChu', label: 'Ghi chú', w: 120, tip: 'Cột 12: giải thích ngắn nếu có chênh lệch.' }
+        ], { total: true, defaults: function () { return { nam: String(new Date().getFullYear()), nhom: 'DTC' }; } }),
+        h3('Phần II – do cơ quan thanh toán ghi (chủ đầu tư có thể để trống)'),
+        grid([field('1. Nhận xét việc chấp hành quy định về giải ngân, quyết toán', 'kb03.nhanXet', 'area', { wide: true, uses: ['03'] }),
+          field('2. Giải thích nguyên nhân chênh lệch', 'kb03.giaiThich', 'area', { wide: true, uses: ['03'] }),
+          field('3. Kiến nghị', 'kb03.kienNghi', 'area', { wide: true, uses: ['03'] }),
+          field('Thủ trưởng cơ quan thanh toán', 'kb03.thuTruong', 'text', { uses: ['03'] })])];
+    } },
+    { id: 'cp', ten: 'Chi phí', render: function () {
+      return [head('Chi phí đầu tư', ['04', '01', '08', '10']),
+        note('Chi tiết ghi ở Mẫu 04; tổng theo 7 khoản mục tự chuyển sang phần II Mẫu 01, II.2 Mẫu 08 và Điều 2.1 Mẫu 10. Mỗi gói thầu, hợp đồng hoặc khoản chi là một dòng. Khoản mục Quản lý dự án và Dự phòng được ghi gộp một dòng trong Mẫu 04. Chi phí qua hợp đồng lấy theo quyết toán A-B; chi phí không qua hợp đồng lấy theo định mức hoặc dự toán được duyệt (điểm a, b khoản 3 Điều 14 NĐ 193). Tổng đề nghị quyết toán không được vượt tổng mức đầu tư/dự toán được duyệt (Điều 4 NĐ 193).'),
+        table('chiPhi', [
+          { k: 'km', label: 'Khoản mục', type: 'select', options: KM.map(function (x) { return [x.k, x.la + '. ' + x.ten]; }), w: 170, tip: '7 khoản mục cố định theo cơ cấu tổng mức đầu tư. Chi phí thẩm tra, phê duyệt quyết toán, bảo hiểm, lệ phí thuộc "Chi phí khác".' },
+          { k: 'noiDung', label: 'Nội dung chi phí / gói thầu / số hợp đồng', w: 240, tip: 'Cột 2 Mẫu 04: tên gói thầu kèm số, ngày hợp đồng để cơ quan thẩm tra tra cứu.' },
+          { k: 'tmdt', label: 'Tổng mức đầu tư (cột 3)', type: 'num', w: 120, tip: 'Giá trị khoản mục trong tổng mức đầu tư được duyệt lần cuối.' },
+          { k: 'duToan', label: 'Dự toán (cột 4)', type: 'num', w: 120, tip: 'Giá trị trong dự toán (công trình, gói thầu) được duyệt lần cuối.' },
+          { k: 'deNghi', label: 'Giá trị đề nghị quyết toán (cột 5)', type: 'num', w: 120, tip: 'Qua hợp đồng: tổng quyết toán A-B. Không qua hợp đồng: số thực chi hợp lệ trong định mức. Hợp đồng không có nghiệm thu: ghi 0.' },
+          { k: 'nguyenNhan', label: 'Nguyên nhân tăng, giảm (cột 6)', w: 200, tip: 'Bắt buộc khi cột 5 khác cột 3, 4; nêu căn cứ cụ thể (giá trúng thầu, phụ lục điều chỉnh được duyệt, kết luận kiểm toán...).' },
+          { k: 'duyet', label: 'Được duyệt (Mẫu 10)', type: 'num', w: 110, tip: 'Chỉ dùng cho dự thảo Mẫu 10. Để trống = bằng giá trị đề nghị.' }
+        ], { total: true }),
+        h3('Chi phí được phép không tính vào giá trị tài sản (Điều 15 NĐ 193)'),
+        grid([field('Thiệt hại do nguyên nhân bất khả kháng (đồng)', 'khongTS.thietHai', 'num', { uses: ['01', '08'], hint: 'Phải có biên bản xác định thiệt hại được chủ đầu tư, nhà thầu, tư vấn giám sát, bảo hiểm xác nhận (khoản 1 Điều 15).' }),
+          field('Chi phí không tạo nên tài sản (đồng)', 'khongTS.khongTaoTS', 'num', { uses: ['01', '08'], hint: 'VD: đào tạo, khối lượng hủy bỏ, khảo sát thiết kế không sử dụng, chi phí dở dang của dự án dừng (khoản 2 Điều 15).' }),
+          field('Thiệt hại bất khả kháng được duyệt', 'khongTS.thietHaiDuyet', 'num', { uses: ['10'], hint: 'Để trống = bằng số đề nghị.' }),
+          field('Không tạo tài sản được duyệt', 'khongTS.khongTaoTSDuyet', 'num', { uses: ['10'], hint: 'Để trống = bằng số đề nghị.' })])];
+    } },
+    { id: 'ts', ten: 'Tài sản', render: function () {
+      return [head('Chi tiết giá trị tài sản hình thành', ['05']),
+        note('Tổng nguyên giá phải bằng tổng chi phí đề nghị quyết toán trừ chi phí không tính vào tài sản (phần IV Mẫu 01). Giá đơn vị gồm cả phần chi phí chung đã phân bổ (quản lý dự án, tư vấn, chi khác). Tiêu chuẩn, phân loại tài sản theo pháp luật về quản lý, sử dụng tài sản công (Điều 16 NĐ 193).'),
+        table('taiSan', [
+          { k: 'ten', label: 'Tên, ký hiệu, quy mô, công suất', w: 280, tip: 'Tên và ký hiệu tài sản; quy mô, công suất. Riêng thiết bị ghi thêm chủng loại, xuất xứ, năm sản xuất.' },
+          { k: 'dvt', label: 'Đơn vị tính', w: 80, tip: 'VD: công trình, m2, cái, bộ.' }, { k: 'sl', label: 'Số lượng', type: 'num', w: 70 },
+          { k: 'donGia', label: 'Giá đơn vị', type: 'num', w: 120, tip: 'Đã gồm chi phí chung phân bổ.' },
+          { calc: function (r) { return (Number(r.sl) || 0) * (Number(r.donGia) || 0); }, label: 'Tổng nguyên giá', w: 120 },
+          { k: 'ngaySD', label: 'Ngày đưa vào sử dụng', type: 'date', w: 120, tip: 'Theo biên bản bàn giao đưa vào sử dụng.' }, { k: 'donViNhan', label: 'Đơn vị tiếp nhận', w: 160, tip: 'Đơn vị quản lý, sử dụng tài sản (nếu có).' }
+        ], { total: true })];
+    } },
+    { id: 'vt', ten: 'Vật tư tồn', render: function () {
+      return [head('Vật tư, vật liệu, thiết bị tồn đọng', ['06', '10']),
+        note('Số liệu theo sổ kế toán, đối chiếu biên bản kiểm kê tại ngày khóa sổ (khoản 2 Điều 17 NĐ 193). Không có thì để trống, biểu tự ghi "Không có". Tổng giá trị còn lại đưa vào Điều 2 mục 5 Mẫu 10.'),
+        table('vatTu', [
+          { k: 'nhom', label: 'Nhóm', type: 'select', options: [['I', 'I. Giao đơn vị tiếp nhận'], ['II', 'II. Xử lý theo quy định']], w: 170, tip: 'I: giao cho đơn vị tiếp nhận sử dụng; II: thanh lý, bán, điều chuyển theo pháp luật tài sản công.' },
+          { k: 'ten', label: 'Danh mục', w: 220 }, { k: 'dvt', label: 'ĐVT', w: 60 }, { k: 'sl', label: 'Số lượng', type: 'num', w: 70 },
+          { k: 'donGia', label: 'Giá đơn vị', type: 'num', w: 110 }, { k: 'conLai', label: 'Giá trị còn lại', type: 'num', w: 120, tip: 'Có thể nhỏ hơn số lượng × đơn giá khi vật tư xuống cấp; theo biên bản kiểm kê.' },
+          { k: 'donVi', label: 'Đơn vị tiếp nhận / cách xử lý', w: 180 }
+        ], { total: true })];
+    } },
+    { id: 'cn', ten: 'Công nợ', render: function () {
+      return [head('Tình hình công nợ của dự án', ['07', '10']),
+        note('Mỗi nhà thầu, cá nhân đã nhận tiền hoặc có giá trị quyết toán là một dòng (điểm a khoản 1 Điều 17 NĐ 193). Tổng "giá trị đề nghị" phải bằng tổng chi phí đề nghị quyết toán; tổng "đã giải ngân" phải bằng lũy kế Mẫu 03. Phải thu = đã giải ngân − đề nghị (nếu dương), phải trả = đề nghị − đã giải ngân (nếu dương). Tổng phải thu, phải trả chuyển sang Điều 3 mục 1.2 Mẫu 10.'),
+        table('congNo', [
+          { k: 'ten', label: 'Tên cá nhân, đơn vị', w: 200, tip: 'Cột 2: tên nhà thầu, đơn vị hoặc cá nhân nhận tiền.' },
+          { k: 'noiDung', label: 'Nội dung công việc / số, ngày hợp đồng', w: 220, tip: 'Cột 3: có hợp đồng thì ghi số và ngày hợp đồng; không có hợp đồng thì ghi nội dung công việc.' },
+          { k: 'deNghi', label: 'Giá trị đề nghị quyết toán', type: 'num', w: 120, tip: 'Cột 4: khớp dòng tương ứng ở trang Chi phí. Không nghiệm thu = 0.' },
+          { k: 'giaiNgan', label: 'Số vốn đã giải ngân', type: 'num', w: 120, tip: 'Cột 5: thanh toán khối lượng cộng tạm ứng đã chi cho đối tượng này.' },
+          { calc: function (r) { return Math.max(0, (Number(r.giaiNgan) || 0) - (Number(r.deNghi) || 0)); }, label: 'Phải thu', w: 100 },
+          { calc: function (r) { return Math.max(0, (Number(r.deNghi) || 0) - (Number(r.giaiNgan) || 0)); }, label: 'Phải trả', w: 100 },
+          { k: 'ghiChu', label: 'Ghi chú', w: 140, tip: 'VD: "Tạm ứng chưa thu hồi", "Nhà thầu tạm ngừng kinh doanh".' }
+        ], { total: true })];
+    } },
+    { id: 'vb', ten: 'Văn bản', render: function () {
+      var kids = [head('Văn bản pháp lý, hợp đồng, kết luận thanh tra', ['02', '08']),
+        note('Danh sách dùng cho Mẫu 02 và mục I Mẫu 08. Xếp theo thứ tự thời gian ban hành để thể hiện đúng trình tự đầu tư (Điều 12 NĐ 193). Ký hiệu và ngày ban hành được ghi ở hai cột riêng dưới tiêu đề gộp "Ký hiệu; ngày tháng năm ban hành". Nhóm nào không có, biểu tự ghi "Không có".'),
+        table('vanBan', [
+          { k: 'nhom', label: 'Nhóm', type: 'select', options: [['PL', 'I. Văn bản pháp lý'], ['HD', 'II. Hợp đồng, phụ lục'], ['KL', 'III. Kết luận thanh tra, kiểm toán']], w: 190, tip: 'I: chủ trương, quyết định đầu tư, phê duyệt dự toán, kế hoạch và kết quả lựa chọn nhà thầu, giao vốn, cho phép dừng. II: hợp đồng, phụ lục, hợp đồng bổ sung. III: kết luận thanh tra, Kiểm toán nhà nước, kiểm tra, điều tra.' },
+          { k: 'ten', label: 'Tên văn bản', w: 240, tip: 'Trích yếu văn bản, VD: "Quyết định phê duyệt kết quả chỉ định thầu gói thầu tư vấn lập BC KTKT".' },
+          { k: 'kyHieu', label: 'Ký hiệu', w: 150, ph: '101/QĐ-UBND', tip: 'Số và ký hiệu văn bản, không ghi chữ "Số". VD: 101/QĐ-UBND, 12/2025/HĐTV.' },
+          { k: 'ngay', label: 'Ngày tháng năm ban hành', type: 'date', w: 140, tip: 'Ngày ký ban hành ghi trên văn bản.' },
+          { k: 'coQuan', label: 'Cơ quan ban hành / các bên ký', w: 180, tip: 'Với hợp đồng: ghi các bên ký kết.' }, { k: 'ghiChu', label: 'Ghi chú', w: 120, tip: 'Chỉ hiển thị ở Mẫu 02.' }
+        ])];
+      if (state.info.loai === 'B') {
+        kids.push(h3('Mẫu 08 – các dòng cố định của mục I.I (để trống thì ghi "Không có")'));
+        [['qd', 'Quyết định phê duyệt dự án, dự toán'], ['ct', 'Chủ trương lập quy hoạch hoặc chuẩn bị đầu tư'], ['dc', 'Văn bản phê duyệt đề cương (dự án quy hoạch)'],
+         ['dt', 'Văn bản phê duyệt dự toán chi phí'], ['da', 'Văn bản phê duyệt dự án quy hoạch / chuẩn bị đầu tư'], ['dung', 'Văn bản cho phép dừng thực hiện']].forEach(function (f) {
+          kids.push(grid([field(f[1] + ' – ký hiệu', 'phapLy08.' + f[0] + '.kyHieu', 'text', { uses: ['08'] }), field('Ngày tháng năm ban hành', 'phapLy08.' + f[0] + '.ngay', 'date'), field('Cơ quan ban hành', 'phapLy08.' + f[0] + '.coQuan')]));
+        });
+        kids.push(note('Các văn bản nhóm "I. Văn bản pháp lý" ở bảng trên được đưa vào dòng 7 "Các văn bản khác có liên quan" của Mẫu 08 (VD: quyết định phê duyệt kết quả chỉ định thầu). Dự án dừng bắt buộc có văn bản cho phép dừng (khoản 4 Điều 7 NĐ 193).'));
+      }
+      return kids;
+    } },
+    { id: 'tm', ten: 'Thuyết minh', render: function () {
+      var u = ['01', '08'];
+      return [head('Thuyết minh báo cáo quyết toán', u),
+        note('Phần V Mẫu 01 và phần III Mẫu 08. Nên bám theo trình tự cơ quan thẩm tra sẽ kiểm tra (Điều 12–17 NĐ 193): hồ sơ pháp lý, nguồn vốn, chi phí, tài sản, công nợ. Để trống các mục "thay đổi", "thanh tra" thì biểu tự ghi "Không có".'),
+        grid([field('a) Thuận lợi, khó khăn', 'thuyetMinh.thuanLoi', 'area', { wide: true, uses: u, hint: 'Điều kiện thực hiện, vướng mắc mặt bằng, vốn, nhà thầu...' }),
+          field('b) Thay đổi quy mô, kết cấu, hình thức quản lý, chủ đầu tư, đấu thầu, vốn, tổng mức đầu tư', 'thuyetMinh.tdQuyMo', 'area', { wide: true, uses: u, hint: 'Nêu số, ngày văn bản điều chỉnh được duyệt.' }),
+          field('b) Thay đổi thiết kế kỹ thuật, dự toán', 'thuyetMinh.tdThietKe', 'area', { wide: true, uses: u }),
+          field('b) Các nội dung chi phí đã thực hiện', 'thuyetMinh.tdChiPhi', 'area', { wide: true, uses: u, hint: 'Tóm tắt các gói thầu, hợp đồng đã thực hiện; hợp đồng dừng, không nghiệm thu.' }),
+          field('b) Thay đổi khác', 'thuyetMinh.tdKhac', 'area', { wide: true, uses: u }),
+          field('c) Thực hiện kết luận thanh tra, kiểm toán, kiểm tra, điều tra, bản án', 'thuyetMinh.thanhTra', 'area', { wide: true, uses: u }),
+          field('d) Nội dung khác', 'thuyetMinh.khac', 'area', { wide: true, uses: u }),
+          field('2. Chấp hành trình tự thủ tục quản lý dự án', 'thuyetMinh.nxChapHanh', 'area', { wide: true, uses: u, hint: 'Đánh giá việc tuân thủ pháp luật ngân sách, đầu tư công, xây dựng, đấu thầu.' }),
+          field('2. Công tác quản lý vốn, tài sản', 'thuyetMinh.nxQuanLyVon', 'area', { wide: true, uses: u }),
+          field('3. Kiến nghị giải quyết vướng mắc', 'thuyetMinh.kienNghi', 'area', { wide: true, uses: u, hint: 'VD: đề nghị cho thu hồi tạm ứng, xử lý nhà thầu không hợp tác.' }),
+          field('Mục II.5 – Các nội dung khác', 'thuyetMinh.noiDungKhac08', 'area', { wide: true, uses: ['08'] })])];
+    } },
+    { id: 'm09', ten: 'Mẫu 09', render: function () {
+      return [head('Kết quả phê duyệt tổng quyết toán dự án quan trọng quốc gia', ['09']),
+        note('Chỉ dùng cho dự án quan trọng quốc gia; đơn vị đầu mối tổng hợp báo cáo Thủ tướng Chính phủ, Bộ Tài chính (khoản 1 Điều 5 NĐ 193). Đơn vị tính: triệu đồng.'),
+        grid([capField('m09.capTren', ['09']), field('Đơn vị tổng hợp báo cáo', 'm09.donVi', 'text', { wide: true, uses: ['09'] }), field('Số báo cáo', 'm09.so'), field('Ngày', 'm09.ngay', 'date'), field('Địa danh', 'm09.diaDanh'),
+          field('Tên dự án', 'm09.tenDuAn', 'text', { wide: true }), field('Quyết định phê duyệt dự án (số, ngày, cơ quan)', 'm09.qdDuAn', 'text', { wide: true }),
+          field('Quy mô công trình chính', 'm09.quyMo', 'text', { wide: true }), field('Thời gian khởi công – hoàn thành', 'm09.thoiGian'),
+          field('Quyết định phê duyệt tổng mức đầu tư', 'm09.qdTmdt'), field('Tổng mức đầu tư được duyệt', 'm09.tmdt'),
+          field('Quyết định điều chỉnh tổng mức đầu tư', 'm09.qdTmdtDC'), field('Tổng mức đầu tư điều chỉnh', 'm09.tmdtDC'),
+          field('Đơn vị phê duyệt quyết toán các dự án thành phần', 'm09.donViPD', 'text', { wide: true }), field('Thủ trưởng đơn vị', 'm09.thuTruong')]),
+        table('m09.rows', [
+          { k: 'nhom', label: 'Nhóm', w: 180, tip: '"Dự án chính" hoặc tên dự án thành phần; các dòng cùng nhóm được cộng thành dòng nhóm.' }, { k: 'noiDung', label: 'Nội dung', w: 160 }, { k: 'cdt', label: 'Chủ đầu tư', w: 140 },
+          { k: 'tmdt', label: 'Tổng mức đầu tư', type: 'num', w: 100 }, { k: 'deNghi', label: 'Đề nghị quyết toán', type: 'num', w: 100 },
+          { k: 'giaiNgan', label: 'Đã giải ngân', type: 'num', w: 100 }, { k: 'qdSo', label: 'QĐ phê duyệt: ký hiệu', w: 130, tip: 'Ký hiệu quyết định phê duyệt quyết toán (Mẫu 10) của dự án thành phần.' }, { k: 'qdNgay', label: 'QĐ: ngày ban hành', type: 'date', w: 130 },
+          { k: 'qdGiaTri', label: 'Giá trị được duyệt', type: 'num', w: 100 }, { k: 'nguoiKy', label: 'Người ký, chức vụ', w: 130 }, { k: 'ghiChu', label: 'Ghi chú', w: 100 }
+        ], { total: true, defaults: function () { return { nhom: 'Dự án chính' }; } })];
+    } },
+    { id: 'm10', ten: 'Mẫu 10', render: function () {
+      return [head('Dự thảo quyết định phê duyệt quyết toán', ['10']),
+        note('Do cơ quan chủ trì thẩm tra lập kèm báo cáo thẩm tra (điểm b khoản 1 Điều 19 NĐ 193). Chi phí, vốn lấy từ cột "được duyệt" ở trang Nguồn vốn và Chi phí (để trống thì lấy theo đề nghị); công nợ để trống thì lấy từ Mẫu 07.'),
+        grid([capField('m10.capTren', ['10']), field('Cơ quan phê duyệt (dòng 2 góc trái)', 'm10.coQuan', 'text', { wide: true, uses: ['10'] }), field('Số quyết định', 'm10.so'), field('Ký hiệu (sau "QĐ-")', 'm10.kyHieu', 'text', { ph: 'UBND' }),
+          field('Ngày quyết định', 'm10.ngay', 'date'), field('Địa danh', 'm10.diaDanh'),
+          field('Đối tượng (ghi trong tên quyết định)', 'm10.doiTuongTen', 'text', { wide: true, ph: 'dự án ... / công trình ...' }),
+          field('Thẩm quyền ban hành (dòng tiêu đề in hoa)', 'm10.thamQuyen', 'text', { ph: 'CHỦ TỊCH ỦY BAN NHÂN DÂN ...' }),
+          field('Các căn cứ (mỗi dòng một căn cứ)', 'm10.canCu', 'area', { wide: true, rows: 5, hint: 'Luật, NĐ 193/2026/NĐ-CP, TT 73/2026/TT-BTC, quyết định đầu tư, báo cáo thẩm tra, đề nghị của cơ quan thẩm tra...' }),
+          field('Phụ lục chi tiết tài sản số', 'm10.phuLucTS'), field('Ngày tính công nợ', 'm10.ngayCongNo', 'date'),
+          field('Tổng nợ phải thu (để trống = Mẫu 07)', 'm10.phaiThu', 'num'), field('Tổng nợ phải trả (để trống = Mẫu 07)', 'm10.phaiTra', 'num'),
+          field('Phụ lục chi tiết công nợ số', 'm10.phuLucCN'),
+          field('Trách nhiệm của các đơn vị liên quan', 'm10.trachNhiemKhac', 'area', { wide: true }),
+          field('Các nghiệp vụ khác', 'm10.nghiepVuKhac', 'area', { wide: true }),
+          field('Điều 4 – trách nhiệm thi hành', 'm10.thiHanh', 'area', { wide: true }),
+          field('Nơi nhận (mỗi dòng một nơi)', 'm10.noiNhan', 'area', { wide: true, hint: 'Theo khoản 3 Điều 19 NĐ 193: chủ đầu tư, cơ quan cấp trên, cơ quan thanh toán, người quyết định đầu tư, cơ quan thẩm tra.' }), field('Người có thẩm quyền ký', 'm10.nguoiKy')])];
+    } },
+    { id: 'm11', ten: 'Mẫu 11', render: function () {
+      var kids = [head('Báo cáo tình hình quyết toán vốn đầu tư công trong năm', ['11']),
+        note('Do cơ quan thẩm tra, UBND cấp xã gửi trước 20/01; bộ, cơ quan trung ương, UBND cấp tỉnh gửi Bộ Tài chính chậm nhất 28/02 (Điều 22 NĐ 193). Đơn vị tính: tỷ đồng. Chỉ nhập các dòng chi tiết; dòng tổng và cột 3 tự tính.'),
+        grid([capField('m11.capTren', ['11']), field('Đơn vị báo cáo', 'm11.donVi', 'text', { wide: true, uses: ['11'] }), field('Năm báo cáo', 'm11.nam'), field('Số văn bản', 'm11.so'), field('Ký hiệu', 'm11.kyHieu'),
+          field('Ngày', 'm11.ngay', 'date'), field('Địa danh', 'm11.diaDanh'), field('Thủ trưởng đơn vị', 'm11.thuTruong'),
+          field('Trong năm không phát sinh', 'm11.khongPhatSinh', 'check', { rerender: true, hint: 'Đánh dấu thì văn bản ghi "không có phát sinh" và không kèm biểu.' }),
+          field('Tồn tại, vướng mắc', 'm11.tonTai', 'area', { wide: true }), field('Đề xuất, kiến nghị', 'm11.deXuat', 'area', { wide: true })])];
+      if (get('m11.khongPhatSinh')) return kids;
+      var vals = get('m11.vals'); if (!vals) { vals = {}; set('m11.vals', vals); }
+      var labels = { 4: 'Số DA', 5: 'TMĐT tổng', 6: 'TMĐT NSTW', 7: 'Đề nghị QT', 8: 'QT được duyệt', 9: 'Đã giải ngân', 10: 'Còn phải bố trí', 11: 'Còn bố trí NSTW' };
+      var t = el('table', { class: 'ed m11' });
+      var hr1 = el('tr', {}, [el('th', { rowspan: 2, text: 'TT' }), el('th', { rowspan: 2, text: 'Nội dung' }), el('th', { colspan: 8, text: 'Trong thời gian quy định (cột 4–11)' }), el('th', { colspan: 8, text: 'Vi phạm thời gian quyết toán (cột 12–19)' })]);
+      var hr2 = el('tr');
+      for (var c = 4; c <= 19; c++) hr2.appendChild(el('th', { text: c + '. ' + labels[c <= 11 ? c : c - 8] }));
+      t.appendChild(el('thead', {}, [hr1, hr2]));
+      var tb = el('tbody');
+      M11_ROWS.forEach(function (m) {
+        var tr = el('tr', { class: m.input ? '' : 'tot' }, [el('td', { text: m.stt }), el('td', { class: 'lbl', text: m.ten })]);
+        for (var c2 = 4; c2 <= 19; c2++) {
+          if (!m.input) { tr.appendChild(el('td', { class: 'calc' })); continue; }
+          (function (id, col) {
+            var inp = el('input', { type: 'text', inputmode: 'decimal', class: 'num', oninput: function () { vals[id] = vals[id] || {}; vals[id][col] = parseNum(inp.value); save(); }, onblur: function () { inp.value = fmt((vals[id] || {})[col]); } });
+            inp.value = fmt((vals[id] || {})[col]);
+            tr.appendChild(el('td', {}, [inp]));
+          })(m.id, c2);
+        }
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      kids.push(el('div', { class: 'tblwrap' }, [t]));
+      kids.push(help('Hướng dẫn các cột', [['Cột 4, 12', 'Số dự án trong thời hạn / vi phạm thời hạn quyết toán (Điều 21 NĐ 193).'], ['Cột 5–6, 13–14', 'Tổng mức đầu tư được duyệt lần cuối; trong đó phần ngân sách trung ương.'],
+        ['Cột 7, 15', 'Giá trị đề nghị quyết toán hoặc khối lượng hoàn thành được nghiệm thu.'], ['Cột 8, 16', 'Giá trị quyết toán được duyệt (nếu có).'], ['Cột 9, 17', 'Vốn đã giải ngân.'],
+        ['Cột 10–11, 18–19', 'Vốn đầu tư công còn lại phải bố trí, chỉ báo cáo phần chưa được bố trí.']]));
+      return kids;
+    } },
+    { id: 'm12', ten: 'Mẫu 12', render: function () {
+      var items = get('m12.items'); if (!items) { items = []; set('m12.items', items); }
+      var kids = [head('Phiếu giao nhận hồ sơ quyết toán', ['12']),
+        note('Cơ quan thẩm tra lập khi nhận hồ sơ trực tiếp; ngày ký phiếu là ngày nhận hồ sơ (điểm a khoản 6 Điều 4 TT 73) và là mốc kết thúc thời hạn lập hồ sơ của chủ đầu tư. Chủ đầu tư có thể chuẩn bị sẵn để giao nhận nhanh, không sót.'),
+        grid([capField('m12.capTren', ['12']), field('Cơ quan chủ trì thẩm tra (dòng 2 góc trái)', 'm12.coQuanTT', 'text', { wide: true, uses: ['12'] }), field('Đại diện bên giao', 'm12.benGiao', 'text', { hint: 'Người được chủ đầu tư/Ban QLDA giao nhiệm vụ.' }), field('Đại diện bên nhận', 'm12.benNhan', 'text', { hint: 'Người được cơ quan thẩm tra giao nhiệm vụ.' }),
+          field('Ngày giao nhận', 'm12.ngay', 'date'), field('Địa danh', 'm12.diaDanh'), field('Thời hạn hoàn chỉnh hồ sơ', 'm12.hanHoanChinh', 'date')])];
+      var t = el('table', { class: 'ed' }, [el('thead', {}, [el('tr', {}, [el('th', { text: 'TT' }), el('th', { text: 'Hồ sơ đã nộp' }), el('th', { text: 'Chi tiết (số hiệu nếu để rời; "không có" nếu không có)' }), el('th', { text: 'Đơn vị tính' }), el('th', { text: 'Số lượng' })])])]);
+      var tb = el('tbody');
+      M12_ITEMS.forEach(function (txt0, k) {
+        items[k] = items[k] || {};
+        var it = items[k];
+        var mk = function (key, w) { var i = el('input', { type: 'text', style: 'min-width:' + w + 'px', oninput: function () { it[key] = i.value; save(); } }); i.value = it[key] || ''; return el('td', {}, [i]); };
+        tb.appendChild(el('tr', {}, [el('td', { text: String(k + 1) }), el('td', { class: 'lbl', text: txt0 }), mk('ghiChu', 200), mk('dvt', 70), mk('sl', 60)]));
+      });
+      t.appendChild(tb);
+      kids.push(el('div', { class: 'tblwrap' }, [t]));
+      kids.push(grid([field('II. Hồ sơ còn thiếu (mỗi dòng một mục)', 'm12.thieu', 'area', { wide: true }), field('III. Hồ sơ đề nghị bổ sung (mỗi dòng một mục)', 'm12.boSung', 'area', { wide: true })]));
+      return kids;
+    } },
+    { id: 'xuat', ten: 'Kiểm tra & xuất file', render: function () {
+      var loai = state.info.loai || 'A';
+      var def = defaultSheets(loai);
+      if (!state._sheets || state._sheetsLoai !== loai) { state._sheets = def.slice(); state._sheetsLoai = loai; state._word = def.slice(); save(); }
+      if (!state._word) state._word = def.slice();
+      var t = el('table', { class: 'ed pick' }, [el('thead', {}, [el('tr', {}, [el('th', { text: 'Mẫu' }), el('th', { text: 'Tên mẫu' }), el('th', { text: 'Excel' }), el('th', { text: 'Word' }), el('th', { text: 'Tải riêng' })])])]);
+      var tb = el('tbody');
+      ALL.forEach(function (k) {
+        function cb(listKey) {
+          var c = el('input', { type: 'checkbox', onchange: function () { var s = state[listKey]; var i = s.indexOf(k); if (c.checked && i < 0) s.push(k); if (!c.checked && i >= 0) s.splice(i, 1); save(); } });
+          c.checked = state[listKey].indexOf(k) >= 0; return el('td', { class: 'c' }, [c]);
+        }
+        tb.appendChild(el('tr', { class: def.indexOf(k) >= 0 ? 'req' : '' }, [el('td', { text: k + '/QTDA' }), el('td', { text: MAU[k].ten }), cb('_sheets'), cb('_word'),
+          el('td', {}, [el('button', { class: 'mini', text: 'Word', onclick: function () { exportWord([k]); } })])]));
+      });
+      t.appendChild(tb);
+      var zip = el('select', { onchange: function () { state._zip = zip.value; save(); } }, [el('option', { value: 'sep', text: 'Mỗi mẫu một file .docx riêng' }), el('option', { value: 'zip', text: 'Gom các file .docx vào một file .zip' })]);
+      zip.value = state._zip || 'sep';
+      return [head('Kiểm tra số liệu và xuất file'),
+        el('div', { id: 'checks' }),
+        h3('Chọn mẫu xuất'),
+        note('Dòng tô đậm là bộ mẫu bắt buộc cho loại hồ sơ đã chọn (Điều 4 TT 73). Mẫu 09, 10, 11, 12 do cơ quan quản lý, cơ quan thẩm tra lập; chọn thêm nếu cần. <b>Excel</b>: các mẫu được chọn nằm trong một file, mỗi mẫu một sheet. <b>Word</b>: mỗi mẫu một file .docx; nút "Word" ở cột cuối tải ngay riêng mẫu đó.'),
+        el('div', { class: 'tblwrap' }, [t]),
+        el('div', { class: 'actions' }, [el('button', { class: 'primary', text: 'Xuất Excel', onclick: exportXlsx }),
+          el('button', { class: 'primary', text: 'Xuất Word các mẫu đã chọn', onclick: function () { exportWord(state._word.slice().sort()); } }), zip, el('span', { id: 'msg' })]),
+        note('File Excel có công thức tổng cộng, chênh lệch, công nợ trong từng sheet, và kèm một sheet ẩn chứa dữ liệu nhập. Nhờ sheet ẩn này, dùng nút "Mở file" ở trên cùng để nạp lại file Excel đã xuất và sửa tiếp. Những chỉnh sửa gõ trực tiếp vào các sheet Excel sẽ không được nạp lại; muốn sửa số liệu thì sửa ở công cụ rồi xuất lại.')];
+    } }
+  ];
+
+  var cur = 'chung';
+  function render() {
+    var nav = $('#nav'); nav.innerHTML = '';
+    PAGES.forEach(function (p) {
+      var hidden = (state.info.loai === 'B' && (p.id === 'ts' || p.id === 'vt'));
+      nav.appendChild(el('button', { class: (p.id === cur ? 'on' : '') + (hidden ? ' dim' : ''), text: p.ten, onclick: function () { cur = p.id; render(); window.scrollTo(0, 0); } }));
+    });
+    var main = $('#main'); main.innerHTML = '';
+    var pg = PAGES.filter(function (p) { return p.id === cur; })[0];
+    pg.render().forEach(function (k) { if (k) main.appendChild(k); });
+    refreshChecks();
+  }
+  function refreshChecks() {
+    var box = $('#checks'); if (!box) return;
+    box.innerHTML = '';
+    checks(state).forEach(function (c) {
+      box.appendChild(el('div', { class: 'ck ' + (c.ok ? 'ok' : 'bad') }, [el('b', { text: c.ok ? '✓ ' : '✗ ' }), c.ten, el('small', { text: c.chiTiet })]));
+    });
+  }
+  function msg(t, bad) { var m = $('#msg'); if (m) { m.textContent = t; m.className = bad ? 'bad' : 'ok'; } else topMsg(t, bad); }
+  function topMsg(t, bad) { var m = $('#topmsg'); m.textContent = t; m.className = bad ? 'bad' : 'ok'; clearTimeout(topMsg.t); topMsg.t = setTimeout(function () { m.textContent = ''; }, 7000); }
+
+  var dl = null;
+  if (window.claude && window.claude.use) window.claude.use('downloads').then(function (d) { dl = d; }).catch(function () {});
+  function saveFile(name, blob) {
+    if (dl) return dl.save({ filename: name, data: blob });
+    if (window.claude) return Promise.reject({ code: 'unavailable', message: 'Tính năng tải file không khả dụng ở chế độ xem này.' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    return Promise.resolve({ status: 'saved' });
+  }
+  function slug(s) { return String(s || 'du-an').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'du_an'; }
+  function errText(e) { return e && e.code === 'declined' ? 'Đã hủy tải file.' : ('Không lưu được file: ' + ((e && e.message) || e)); }
+  function exportXlsx() {
+    if (typeof ExcelJS === 'undefined') { msg('Chưa tải được thư viện ExcelJS, kiểm tra kết nối mạng rồi thử lại.', true); return; }
+    var sheets = (state._sheets || []).slice();
+    if (!sheets.length) { msg('Chưa chọn mẫu nào ở cột Excel.', true); return; }
+    msg('Đang tạo file Excel...');
+    var wb;
+    try { wb = buildWorkbook(state, ExcelJS, sheets); } catch (e) { msg('Lỗi khi tạo file: ' + e.message, true); return; }
+    wb.xlsx.writeBuffer().then(function (buf) {
+      return saveFile('Quyet_toan_TT73_' + slug(state.info.tenDuAn) + '.xlsx', new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    }).then(function () { msg('Đã xuất file Excel gồm ' + sheets.length + ' sheet.'); }).catch(function (e) { msg(errText(e), true); });
+  }
+  function exportWord(keys) {
+    if (typeof docx === 'undefined') { msg('Chưa tải được thư viện tạo file Word, kiểm tra kết nối mạng rồi thử lại.', true); return; }
+    if (!keys.length) { msg('Chưa chọn mẫu nào ở cột Word.', true); return; }
+    var base = slug(state.info.tenDuAn);
+    msg('Đang tạo file Word...');
+    var jobs = keys.map(function (k) {
+      return docx.Packer.toBlob(buildDocx(state, docx, k)).then(function (b) { return { name: 'Mau_' + k + '_QTDA_' + base + '.docx', blob: b }; });
+    });
+    Promise.all(jobs).then(function (files) {
+      if (files.length > 1 && (state._zip || 'sep') === 'zip') {
+        if (typeof JSZip === 'undefined') throw { message: 'chưa tải được thư viện nén .zip' };
+        var z = new JSZip(); files.forEach(function (f) { z.file(f.name, f.blob); });
+        return z.generateAsync({ type: 'blob' }).then(function (zb) { return saveFile('Mau_bieu_QTDA_' + base + '.zip', zb); }).then(function () { msg('Đã xuất ' + files.length + ' file Word trong một file .zip.'); });
+      }
+      var done = 0;
+      return files.reduce(function (p, f) {
+        return p.then(function () { msg('Đang lưu ' + f.name + ' (' + (done + 1) + '/' + files.length + ')...'); return saveFile(f.name, f.blob).then(function () { done++; }); });
+      }, Promise.resolve()).then(function () { msg('Đã xuất ' + done + ' file Word.'); });
+    }).catch(function (e) { msg(errText(e), true); });
+  }
+  function exportJson() {
+    var blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
+    saveFile('Du_lieu_quyet_toan_' + slug(state.info.tenDuAn) + '.json', blob).then(function () { topMsg('Đã lưu file dữ liệu.'); }).catch(function (e) { topMsg(errText(e), true); });
+  }
+  function applyLoaded(obj, src) { state = migrate(Object.assign(blank(), obj)); save(); cur = 'chung'; render(); topMsg('Đã nạp dữ liệu từ ' + src + '. Có thể sửa tiếp và xuất lại.'); }
+  function importFile(file) {
+    var name = (file.name || '').toLowerCase();
+    var r = new FileReader();
+    if (/\.json$/.test(name)) {
+      r.onload = function () { try { applyLoaded(JSON.parse(r.result), file.name); } catch (e) { topMsg('File .json không hợp lệ.', true); } };
+      r.readAsText(file);
+    } else if (/\.xlsx$/.test(name)) {
+      if (typeof ExcelJS === 'undefined') { topMsg('Chưa tải được thư viện ExcelJS.', true); return; }
+      r.onload = function () {
+        var wb = new ExcelJS.Workbook();
+        wb.xlsx.load(r.result).then(function () {
+          var obj = readWorkbookState(wb);
+          if (!obj) { topMsg('File Excel này không chứa dữ liệu của công cụ (chỉ nạp được file xuất từ công cụ này).', true); return; }
+          applyLoaded(obj, file.name);
+        }).catch(function (e) { topMsg('Không đọc được file Excel: ' + e.message, true); });
+      };
+      r.readAsArrayBuffer(file);
+    } else topMsg('Chỉ nhận file .json hoặc .xlsx.', true);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    load();
+    $('#btnSample').addEventListener('click', function () { if (confirmBox('Nạp dữ liệu mẫu sẽ thay thế dữ liệu đang nhập.')) { state = migrate(Object.assign(blank(), JSON.parse(JSON.stringify(SAMPLE)))); save(); render(); } });
+    $('#btnNew').addEventListener('click', function () { if (confirmBox('Xóa toàn bộ dữ liệu đang nhập.')) { state = blank(); save(); cur = 'chung'; render(); } });
+    $('#btnSave').addEventListener('click', exportJson);
+    $('#fileOpen').addEventListener('change', function (e) { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ''; });
+    $('#btnXlsx').addEventListener('click', function () { cur = 'xuat'; render(); exportXlsx(); });
+    $('#btnWord').addEventListener('click', function () { cur = 'xuat'; render(); window.scrollTo(0, 0); });
+    render();
+  });
+  /* confirm() bị chặn trong khung artifact: bấm nút hai lần để xác nhận */
+  var pending = null;
+  function confirmBox(t) {
+    if (pending === t) { pending = null; topMsg(''); return true; }
+    pending = t; topMsg(t + ' Bấm lại nút để xác nhận.', true); setTimeout(function () { if (pending === t) pending = null; }, 6000);
+    return false;
+  }
+})();
+
+</script>
+</body>
+</html>
